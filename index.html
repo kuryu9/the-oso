@@ -41,6 +41,16 @@
             scroll-behavior: smooth;
         }
 
+        .border-emerald-600 { border-color: #059669 !important; }
+        .text-emerald-600 { color: #059669 !important; }
+        .hover\:border-emerald-600:hover { border-color: #059669 !important; }
+        .hover\:text-emerald-600:hover { color: #059669 !important; }
+
+        .border-indigo-600 { border-color: #4f46e5 !important; }
+        .text-indigo-600 { color: #4f46e5 !important; }
+        .hover\:border-indigo-600:hover { border-color: #4f46e5 !important; }
+        .hover\:text-indigo-600:hover { color: #4f46e5 !important; }
+
         /* From Uiverse.io by SachinKumar666 */
         .cards-wrapper {
             display: flex;
@@ -536,6 +546,14 @@
                     class="tab-btn px-6 py-2 rounded-full border border-gray-300 font-bold text-gray-600 hover:border-yellow-500 hover:text-yellow-600 transition focus:outline-none">
                     Cluster Fath ✨
                 </button>
+                <button onclick="switchTab('hib')"
+                    class="tab-btn px-6 py-2 rounded-full border border-gray-300 font-bold text-gray-600 hover:border-emerald-600 hover:text-emerald-600 transition focus:outline-none">
+                    Cluster The Hib ✨
+                </button>
+                <button onclick="switchTab('boulevard')"
+                    class="tab-btn px-6 py-2 rounded-full border border-gray-300 font-bold text-gray-600 hover:border-indigo-600 hover:text-indigo-600 transition focus:outline-none">
+                    The Boulevard (2 Lt) 👑
+                </button>
             </div>
 
             <div id="wise" class="tab-content block animate-fade">
@@ -687,6 +705,78 @@
                     </div>
                 </div>
             </div>
+            <div id="hib" class="tab-content hidden animate-fade">
+                <div class="cards-wrapper">
+                    <div class="card card-modal" data-harga="500000000" style="--card-accent: #059669">
+                        <div class="card__shine"></div>
+                        <div class="card__glow"></div>
+                        <div class="card__content">
+                            <div class="card__badge" style="background: #059669">EST 500 JT-AN</div>
+                            <div class="card__image">
+                                <img src="img/produk/the-hib/the-hib.jpg" alt="Cluster The Hib The OSO"
+                                    style="width: 100%; height: 100%; object-fit: cover" />
+                            </div>
+                            <div class="card__text">
+                                <p class="card__title">Cluster The Hib</p>
+                                <p class="card__description">Tipe 43/72. Free Kanopi, Tandon Tanam, Pompa Air & Carport Full Keramik.</p>
+                                <p class="card__description" style="font-size: 0.8em; margin-top: 5px; color: #047857; font-weight: 600;">2 KT • 1 KM • Strauss 6 Titik (4m) • 1300W</p>
+                            </div>
+                            <div class="card__footer">
+                                <div class="card__price" style="color: #059669">Rp 500 Jt an</div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <a href="/the-hib.html"
+                                        style="font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 8px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; text-decoration: none; transition: 0.2s;"
+                                        onclick="event.stopPropagation()">
+                                        Detail & Denah &rarr;
+                                    </a>
+                                    <a class="card__button"
+                                        href="https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Hib%20(Tipe%2043/72)%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F"
+                                        target="_blank" style="background: #059669;" title="Tanya via WhatsApp"
+                                        onclick="event.stopPropagation()">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="boulevard" class="tab-content hidden animate-fade">
+                <div class="cards-wrapper">
+                    <div class="card card-modal" data-harga="700000000" style="--card-accent: #4f46e5">
+                        <div class="card__shine"></div>
+                        <div class="card__glow"></div>
+                        <div class="card__content">
+                            <div class="card__badge" style="background: #4f46e5">2 LANTAI • EST 700 JT</div>
+                            <div class="card__image">
+                                <img src="img/produk/the-boulevard/the-boulevard.jpg" alt="Cluster The Boulevard The OSO"
+                                    style="width: 100%; height: 100%; object-fit: cover" />
+                            </div>
+                            <div class="card__text">
+                                <p class="card__title">The Boulevard</p>
+                                <p class="card__description">Tipe 69/72 (2 Lantai). Free Pagar Depan, Tandon, Pompa & Balkon.</p>
+                                <p class="card__description" style="font-size: 0.8em; margin-top: 5px; color: #4338ca; font-weight: 600;">3 KT • 3 KM • Strauss 10 Titik (4m) • 1300W</p>
+                            </div>
+                            <div class="card__footer">
+                                <div class="card__price" style="color: #4f46e5">Rp 700 Jt an</div>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <a href="/the-boulevard.html"
+                                        style="font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 8px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; text-decoration: none; transition: 0.2s;"
+                                        onclick="event.stopPropagation()">
+                                        Detail & Denah &rarr;
+                                    </a>
+                                    <a class="card__button"
+                                        href="https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Boulevard%20(Tipe%2069/72%202%20Lantai)%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F"
+                                        target="_blank" style="background: #4f46e5;" title="Tanya via WhatsApp"
+                                        onclick="event.stopPropagation()">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
     <section class="fath-section">
@@ -754,12 +844,13 @@
             }
 
             .fath-layout {
+                display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 40px;
-                align-items: start;
+                gap: 32px;
+                align-items: stretch;
             }
 
-            @media (max-width: 768px) {
+            @media (max-width: 860px) {
                 .fath-layout {
                     grid-template-columns: 1fr;
                 }
@@ -777,6 +868,9 @@
                     0 30px 60px rgba(0, 0, 0, 0.6),
                     0 0 60px rgba(212, 147, 10, 0.12);
                 animation: fathFadeL 0.7s ease both;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
             }
 
             @keyframes fathFadeL {
@@ -869,6 +963,9 @@
 
             .fath-tc-body {
                 padding: 22px 26px 26px;
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
             }
 
             .fath-tc-cluster {
@@ -1020,6 +1117,7 @@
             .fath-cta {
                 display: flex;
                 gap: 10px;
+                margin-top: auto;
             }
 
             .fath-btn-gold {
@@ -1369,26 +1467,25 @@
         <div class="fath-inner">
             <div class="fath-label">
                 <div class="fath-label-line"></div>
-                <div class="fath-label-text">Cluster Terbaru · The OSO</div>
+                <div class="fath-label-text">2 Cluster Terbaru · The OSO</div>
                 <div class="fath-label-line r"></div>
             </div>
 
             <div class="fath-layout">
-                <!-- Teaser Card -->
+                <!-- Card 1: The Hib -->
                 <div class="fath-tc">
                     <div class="fath-tc-hero">
-                        <div class="fath-ribbon">Segera Datang</div>
-                        <img src="img/produk/the-fath/the-fath.webp" alt="Cluster The Fath" />
+                        <div class="fath-ribbon">✨ New Launching</div>
+                        <img src="img/produk/the-hib/the-hib.jpg" alt="Cluster The Hib The OSO" />
                         <div class="fath-tc-hero-ov"></div>
                     </div>
                     <div class="fath-tc-body">
                         <div class="fath-tc-cluster">Cluster Terbaru · The OSO</div>
-                        <div class="fath-tc-name">The Fath</div>
-                        <div class="fath-tc-sub">Eksklusif · Smart &amp; Green Living</div>
-                        <div class="fath-tc-desc">Hunian modern dirancang untuk kenyamanan keluarga masa kini — lokasi
-                            strategis, lingkungan asri, legalitas aman.</div>
+                        <div class="fath-tc-name">The Hib</div>
+                        <div class="fath-tc-sub">1 Lantai · Minimalis Modern</div>
+                        <div class="fath-tc-desc">Hunian 1 lantai modern dan efisien — pondasi Strauss Pile 6 titik (4m), cakar ayam 8 titik, free kanopi, tandon tanam, dan pompa air.</div>
                         <div class="fath-specs">
-                            <div class="fath-spec"><span class="fath-spec-val">45/72</span><span
+                            <div class="fath-spec"><span class="fath-spec-val">43/72</span><span
                                     class="fath-spec-lbl">Tipe</span></div>
                             <div class="fath-spec"><span class="fath-spec-val">2 KT</span><span
                                     class="fath-spec-lbl">Tidur</span></div>
@@ -1399,136 +1496,129 @@
                         </div>
                         <div class="fath-feats">
                             <div class="fath-feat">
-                                <span class="fath-feat-icon">🌿</span>
+                                <span class="fath-feat-icon">🏗️</span>
                                 <div>
-                                    <div class="fath-feat-lbl">Green Living</div>
-                                    <span class="fath-feat-sub">Konsep Asri</span>
+                                    <div class="fath-feat-lbl">Strauss Pile 6 Titik</div>
+                                    <span class="fath-feat-sub">Pondasi 4m</span>
                                 </div>
                             </div>
                             <div class="fath-feat">
-                                <span class="fath-feat-icon">🔐</span>
+                                <span class="fath-feat-icon">🚗</span>
                                 <div>
-                                    <div class="fath-feat-lbl">CCTV 24 Jam</div>
-                                    <span class="fath-feat-sub">Keamanan</span>
+                                    <div class="fath-feat-lbl">Carport Keramik</div>
+                                    <span class="fath-feat-sub">Free Kanopi</span>
                                 </div>
                             </div>
                             <div class="fath-feat">
-                                <span class="fath-feat-icon">📋</span>
+                                <span class="fath-feat-icon">💧</span>
                                 <div>
-                                    <div class="fath-feat-lbl">SHM Per Unit</div>
-                                    <span class="fath-feat-sub">Legalitas</span>
+                                    <div class="fath-feat-lbl">Tandon Tanam</div>
+                                    <span class="fath-feat-sub">Free Pompa Air</span>
                                 </div>
                             </div>
                             <div class="fath-feat">
-                                <span class="fath-feat-icon">🏦</span>
+                                <span class="fath-feat-icon">⚡</span>
                                 <div>
-                                    <div class="fath-feat-lbl">KPR Ready</div>
-                                    <span class="fath-feat-sub">SEMUA BANK &amp; </span>
+                                    <div class="fath-feat-lbl">PLN 1.300 VA</div>
+                                    <span class="fath-feat-sub">SR PDAM Ready</span>
                                 </div>
                             </div>
                         </div>
                         <div class="fath-divider"></div>
                         <div class="fath-price-row">
                             <div>
-                                <div class="fath-price-lbl">Harga</div>
-                                <div class="fath-price-val">Rp 590 Jt <span
+                                <div class="fath-price-lbl">Harga Perdana</div>
+                                <div class="fath-price-val">Rp 500 Jt <span
                                         style="font-size: 15px; color: #d4930a">an</span></div>
-                                <div class="fath-price-note">*Harga spesial pre-launching</div>
+                                <div class="fath-price-note">*Est 500 Juta Kecil</div>
                             </div>
-                            <div class="fath-badge-promo">🎉 Early Bird</div>
+                            <div class="fath-badge-promo">✨ Tipe 43/72</div>
                         </div>
                         <div class="fath-cta">
-                            <a class="fath-btn-gold text-center" href="/the-fath.html">
-                                Info Lengkap
+                            <a class="fath-btn-gold text-center" href="/the-hib.html">
+                                Info Lengkap &amp; Denah
                             </a>
                             <button class="fath-btn-outline"
-                                onclick="window.open('https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Fath.%20Boleh%20info%20lebih%20lanjut%3F', '_blank')">💬
+                                onclick="window.open('https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Hib%20(Tipe%2043/72)%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F', '_blank')">💬
                                 WA</button>
                         </div>
                     </div>
                 </div>
 
-
+                <!-- Card 2: The Boulevard -->
+                <div class="fath-tc">
+                    <div class="fath-tc-hero">
+                        <div class="fath-ribbon">👑 2 Lantai Premium</div>
+                        <img src="img/produk/the-boulevard/the-boulevard.jpg" alt="Cluster The Boulevard The OSO" />
+                        <div class="fath-tc-hero-ov"></div>
+                    </div>
+                    <div class="fath-tc-body">
+                        <div class="fath-tc-cluster">Cluster Terbaru · The OSO</div>
+                        <div class="fath-tc-name">The Boulevard</div>
+                        <div class="fath-tc-sub">2 Lantai · Mewah &amp; Eksklusif</div>
+                        <div class="fath-tc-desc">Hunian 2 lantai megah dengan 3 kamar tidur, 3 kamar mandi, balkon lantai 2, pagar besi depan terpasang, dan struktur kokoh 10 titik pancang.</div>
+                        <div class="fath-specs">
+                            <div class="fath-spec"><span class="fath-spec-val">69/72</span><span
+                                    class="fath-spec-lbl">Tipe</span></div>
+                            <div class="fath-spec"><span class="fath-spec-val">3 KT</span><span
+                                    class="fath-spec-lbl">Tidur</span></div>
+                            <div class="fath-spec"><span class="fath-spec-val">3 KM</span><span
+                                    class="fath-spec-lbl">Mandi</span></div>
+                            <div class="fath-spec"><span class="fath-spec-val">2 Lt</span><span
+                                    class="fath-spec-lbl">+ Balkon</span></div>
+                        </div>
+                        <div class="fath-feats">
+                            <div class="fath-feat">
+                                <span class="fath-feat-icon">🏗️</span>
+                                <div>
+                                    <div class="fath-feat-lbl">Strauss 10 Titik</div>
+                                    <span class="fath-feat-sub">Pondasi 4m</span>
+                                </div>
+                            </div>
+                            <div class="fath-feat">
+                                <span class="fath-feat-icon">🚪</span>
+                                <div>
+                                    <div class="fath-feat-lbl">Pagar Minimalis</div>
+                                    <span class="fath-feat-sub">Carport Keramik</span>
+                                </div>
+                            </div>
+                            <div class="fath-feat">
+                                <span class="fath-feat-icon">💧</span>
+                                <div>
+                                    <div class="fath-feat-lbl">Tandon Tanam</div>
+                                    <span class="fath-feat-sub">Free Pompa Air</span>
+                                </div>
+                            </div>
+                            <div class="fath-feat">
+                                <span class="fath-feat-icon">⚡</span>
+                                <div>
+                                    <div class="fath-feat-lbl">PLN 1.300 VA</div>
+                                    <span class="fath-feat-sub">SR PDAM Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fath-divider"></div>
+                        <div class="fath-price-row">
+                            <div>
+                                <div class="fath-price-lbl">Harga Perdana</div>
+                                <div class="fath-price-val">Rp 700 Jt <span
+                                        style="font-size: 15px; color: #d4930a">an</span></div>
+                                <div class="fath-price-note">*Est 700 Juta Kecil</div>
+                            </div>
+                            <div class="fath-badge-promo">👑 Tipe 69/72</div>
+                        </div>
+                        <div class="fath-cta">
+                            <a class="fath-btn-gold text-center" href="/the-boulevard.html">
+                                Info Lengkap &amp; Denah
+                            </a>
+                            <button class="fath-btn-outline"
+                                onclick="window.open('https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Boulevard%20(Tipe%2069/72%202%20Lantai)%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F', '_blank')">💬
+                                WA</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
-        <script>
-            // Countdown
-            (function () {
-                var launch = new Date("2026-03-19T09:00:00");
-                function update() {
-                    var now = new Date(),
-                        diff = launch - now;
-                    if (diff <= 0) {
-                        ["fath-cd-days", "fath-cd-hours", "fath-cd-mins", "fath-cd-secs"].forEach(function (id) {
-                            document.getElementById(id).textContent = "00";
-                        });
-                        return;
-                    }
-                    var d = Math.floor(diff / 86400000),
-                        h = Math.floor((diff % 86400000) / 3600000),
-                        m = Math.floor((diff % 3600000) / 60000),
-                        s = Math.floor((diff % 60000) / 1000);
-                    function set(id, v) {
-                        var el = document.getElementById(id),
-                            str = String(v).padStart(2, "0");
-                        if (el.textContent !== str) {
-                            el.classList.add("flip");
-                            setTimeout(function () {
-                                el.classList.remove("flip");
-                            }, 200);
-                        }
-                        el.textContent = str;
-                    }
-                    set("fath-cd-days", d);
-                    set("fath-cd-hours", h);
-                    set("fath-cd-mins", m);
-                    set("fath-cd-secs", s);
-                }
-                update();
-                setInterval(update, 1000);
-            })();
-
-            // Progress bar
-            setTimeout(function () {
-                var fill = document.getElementById("fath-progress-fill"),
-                    pct = document.getElementById("fath-avail-pct");
-                fill.style.width = "57%";
-                var c = 0,
-                    iv = setInterval(function () {
-                        c++;
-                        pct.textContent = c + "%";
-                        if (c >= 57) clearInterval(iv);
-                    }, 25);
-            }, 600);
-
-            // Form submit
-            function fathSubmitForm() {
-                var nama = document.getElementById("fath-nama").value.trim();
-                var hp = document.getElementById("fath-hp").value.trim();
-                var kota = document.getElementById("fath-kota").value.trim();
-                var minat = document.getElementById("fath-minat").value;
-                document.getElementById("fath-nama").style.borderColor = nama ? "" : "rgba(239,68,68,.6)";
-                document.getElementById("fath-hp").style.borderColor = hp ? "" : "rgba(239,68,68,.6)";
-                if (!nama || !hp) return;
-                var btn = document.getElementById("fath-btn-submit");
-                btn.textContent = "Mengirim...";
-                btn.disabled = true;
-                var msg =
-                    "Halo, saya ingin pre-registrasi Cluster The Fath di The OSO.%0A%0A*Nama:* " +
-                    encodeURIComponent(nama) +
-                    "%0A*No HP:* " +
-                    encodeURIComponent(hp) +
-                    (kota ? "%0A*Kota:* " + encodeURIComponent(kota) : "") +
-                    (minat ? "%0A*Tujuan:* " + encodeURIComponent(minat) : "") +
-                    "%0A%0AMohon info lebih lanjut. Terima kasih!";
-                setTimeout(function () {
-                    document.getElementById("fath-form-content").style.display = "none";
-                    document.getElementById("fath-form-success").style.display = "block";
-                    window.open("https://wa.me/6281231186234?text=" + msg, "_blank");
-                }, 800);
-            }
-        </script>
     </section>
     <section id="keunggulan" class="py-20 bg-white">
         <div class="container mx-auto px-6 text-center">
@@ -1675,6 +1765,24 @@
 
                 <div class="swiper mySwiper-unit">
                     <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="relative group">
+                                <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
+                                    onclick="openLightbox(this)" src="img/produk/the-hib/the-hib.jpg" alt="Tipe The Hib (43/72)"
+                                    loading="lazy" />
+                                <div class="absolute bottom-0 left-0 bg-black/60 w-full p-2 text-center rounded-b-xl text-white text-xs font-semibold">
+                                    The Hib (Tipe 43/72) ✨</div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="relative group">
+                                <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
+                                    onclick="openLightbox(this)" src="img/produk/the-boulevard/the-boulevard.jpg" alt="The Boulevard (69/72 2 Lantai)"
+                                    loading="lazy" />
+                                <div class="absolute bottom-0 left-0 bg-black/60 w-full p-2 text-center rounded-b-xl text-white text-xs font-semibold">
+                                    The Boulevard (2 Lantai) 👑</div>
+                            </div>
+                        </div>
                         <div class="swiper-slide">
                             <div class="relative group">
                                 <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
@@ -1916,12 +2024,23 @@
                 el.classList.add("hidden");
                 el.classList.remove("block");
             });
-            document.getElementById(tabId).classList.remove("hidden");
-            document.getElementById(tabId).classList.add("block");
+            const targetEl = document.getElementById(tabId);
+            if (targetEl) {
+                targetEl.classList.remove("hidden");
+                targetEl.classList.add("block");
+            }
 
             // Reset button styles
             document.querySelectorAll(".tab-btn").forEach((btn) => {
-                btn.classList.remove("active", "border-blue-600", "text-blue-600", "border-purple-600", "text-purple-600", "border-blue-800", "text-blue-800");
+                btn.classList.remove(
+                    "active", 
+                    "border-blue-600", "text-blue-600", 
+                    "border-purple-600", "text-purple-600", 
+                    "border-blue-800", "text-blue-800",
+                    "border-yellow-500", "text-yellow-600",
+                    "border-emerald-600", "text-emerald-600",
+                    "border-indigo-600", "text-indigo-600"
+                );
             });
 
             const activeBtn = document.querySelector(`button[onclick*="switchTab('${tabId}')"]`);
@@ -1936,6 +2055,10 @@
                     activeBtn.classList.add("border-blue-800", "text-blue-800");
                 } else if (tabId === "fath") {
                     activeBtn.classList.add("border-yellow-500", "text-yellow-600");
+                } else if (tabId === "hib") {
+                    activeBtn.classList.add("border-emerald-600", "text-emerald-600");
+                } else if (tabId === "boulevard") {
+                    activeBtn.classList.add("border-indigo-600", "text-indigo-600");
                 }
             }
         }
