@@ -6,9 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The OSO - Hunian Modern Smart & Green Living di Lokasi Strategis</title>
 
-    <link rel="icon" href="/img/favicon/favicon.ico" />
+    <link rel="icon" href="img/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="img/favicon/site.webmanifest" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <meta name="title" content="The OSO - Hunian Modern Smart & Green Living di Lokasi Strategis" />
 
@@ -27,406 +30,64 @@
         content="Hunian modern dengan konsep Smart & Green Living, lokasi strategis, fasilitas lengkap, dan lingkungan asri untuk keluarga maupun investasi" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://theosogroup.id/" />
-    <meta property="og:image" content="https://domainkamu.com/img/preview.jpg" />
-    <meta name="author" content="The Oso Developer" />
-    <link href="css/style.css" rel="stylesheet" />
+    <meta property="og:image" content="https://theosogroup.id/img/produk/the-fath/the-fath-header.webp" />
+    <meta property="og:site_name"   content="The OSO Group" />
+    <meta property="og:locale"      content="id_ID" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="The OSO - Hunian Modern Smart &amp; Green Living" />
 
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="The OSO - Hunian Modern Smart &amp; Green Living" />
+    <meta name="twitter:description" content="Hunian modern dengan konsep Smart &amp; Green Living, lokasi strategis di Sidoarjo." />
+    <meta name="twitter:image"       content="https://theosogroup.id/img/produk/the-fath/the-fath-header.webp" />
+
+    <meta name="author" content="The Oso Developer" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "The OSO Group",
+      "url": "https://theosogroup.id/",
+      "logo": "https://theosogroup.id/img/logo.png",
+      "image": "https://theosogroup.id/img/produk/the-fath/the-fath-header.webp",
+      "description": "The OSO adalah hunian modern dengan konsep Smart & Green Living. Lokasi strategis, desain elegan, fasilitas lengkap, dan lingkungan asri.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Gajah Putih No.86, Kp. Baru, Tambakoso",
+        "addressLocality": "Waru",
+        "addressRegion": "Sidoarjo",
+        "postalCode": "61256",
+        "addressCountry": "ID"
+      },
+      "telephone": "+6281231186234",
+      "email": "perumtheoso.official@gmail.com",
+      "openingHours": "Mo-Su 08:00-17:00",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -7.355299872370387,
+        "longitude": 112.80393917588106
+      },
+      "hasMap": "https://maps.google.com/?q=The+OSO+Group+Sidoarjo"
+    }
+    </script>
+
+    <!-- Performance: Preconnect & Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+    <link rel="preload" href="img/produk/the-fath/the-fath-header.webp" as="image" />
+    <link rel="preload" href="css/style.css" as="style" />
+    <link rel="preload" href="css/components.css" as="style" />
+
+    <!-- Stylesheets -->
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/fontawesome.css" />
     <link rel="stylesheet" href="css/swiper-bundle.min.css" />
-    <script src="js/swiper-bundle.min.js"></script>
-
     <link rel="stylesheet" href="css/aos.css" />
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .border-emerald-600 { border-color: #059669 !important; }
-        .text-emerald-600 { color: #059669 !important; }
-        .hover\:border-emerald-600:hover { border-color: #059669 !important; }
-        .hover\:text-emerald-600:hover { color: #059669 !important; }
-
-        .border-indigo-600 { border-color: #4f46e5 !important; }
-        .text-indigo-600 { color: #4f46e5 !important; }
-        .hover\:border-indigo-600:hover { border-color: #4f46e5 !important; }
-        .hover\:text-indigo-600:hover { color: #4f46e5 !important; }
-
-        /* From Uiverse.io by SachinKumar666 */
-        .cards-wrapper {
-            display: flex;
-            flex-wrap: wrap;
-            /* Kartu akan turun ke bawah jika layar sempit */
-            justify-content: center;
-            /* Posisi tengah */
-            gap: 2rem;
-            /* Jarak antar kartu */
-            padding: 1rem;
-        }
-
-        /* --- STYLE KARTU --- */
-        .card {
-            --card-bg: #ffffff;
-            --card-accent: #7c3aed;
-            --card-text: #1e293b;
-            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-
-            /* RESPONSIVE SETTINGS */
-            width: 100%;
-            /* Di HP mengambil lebar penuh container */
-            max-width: 355px;
-            /* Di Desktop dibatasi maksimal 300px */
-            height: 380px;
-            /* Tinggi fix agar seragam */
-
-            background: var(--card-bg);
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: var(--card-shadow);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card__shine {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(120deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 60%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        .card__glow {
-            position: absolute;
-            inset: -10px;
-            background: radial-gradient(circle at 50% 0%, var(--card-accent) 0%, rgba(255, 255, 255, 0) 70%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            z-index: 0;
-        }
-
-        .card__content {
-            padding: 1.25em;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75em;
-            position: relative;
-            z-index: 2;
-        }
-
-        .card__badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: #10b981;
-            color: white;
-            padding: 0.25em 0.6em;
-            border-radius: 999px;
-            font-size: 0.7em;
-            font-weight: 700;
-            transform: scale(0.8);
-            opacity: 0;
-            transition: all 0.4s ease 0.1s;
-            z-index: 20;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        .card__image {
-            width: 100%;
-            height: 200px;
-            background-color: #e2e8f0;
-            border-radius: 12px;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-            background-size: cover;
-            background-position: center;
-            flex-shrink: 0;
-        }
-
-        .card__image::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 30%);
-            opacity: 0.5;
-        }
-
-        .card__text {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25em;
-            flex-grow: 1;
-        }
-
-        .card__title {
-            color: var(--card-text);
-            font-size: 1.1em;
-            margin: 0;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            line-height: 1.2;
-        }
-
-        .card__description {
-            color: var(--card-text);
-            font-size: 0.8em;
-            margin: 0;
-            opacity: 0.7;
-            transition: all 0.3s ease;
-            line-height: 1.4;
-        }
-
-        .card__footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: auto;
-            padding-top: 10px;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .card__price {
-            color: var(--card-text);
-            font-weight: 700;
-            font-size: 1.2em;
-            transition: all 0.3s ease;
-        }
-
-        .card__button {
-            width: 36px;
-            height: 36px;
-            background: var(--card-accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow:
-                0 20px 25px -5px rgba(0, 0, 0, 0.1),
-                0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border-color: rgba(124, 58, 237, 0.2);
-        }
-
-        .card:hover .card__shine {
-            opacity: 1;
-            animation: shine 3s infinite;
-        }
-
-        .card:hover .card__glow {
-            opacity: 0.6;
-        }
-
-        .card:hover .card__badge {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        .card:hover .card__image {
-            transform: translateY(-5px) scale(1.03);
-        }
-
-        .card:hover .card__title {
-            color: var(--card-accent);
-            transform: translateX(2px);
-        }
-
-        .card:hover .card__description {
-            opacity: 1;
-            transform: translateX(2px);
-        }
-
-        .card:hover .card__price {
-            color: var(--card-accent);
-            transform: translateX(2px);
-        }
-
-        .card:hover .card__button {
-            transform: scale(1.1);
-            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
-        }
-
-        .card:hover .card__button svg {
-            animation: pulse 1.5s infinite;
-        }
-
-        .kpr-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-        }
-
-        .kpr-box {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            width: 320px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .kpr-box h2 {
-            margin-bottom: 15px;
-        }
-
-        .kpr-box input {
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 10px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-        }
-
-        .kpr-box button {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            background: #1e40af;
-            color: white;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .close-btn {
-            background: #999;
-            margin-top: 10px;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .swiper-pagination-bullet {
-            background: #999;
-            opacity: 0.4;
-        }
-
-        .swiper-pagination-bullet-active {
-            background: #22c55e;
-            opacity: 1;
-        }
-
-        @keyframes shine {
-            0% {
-                background-position: -100% 0;
-            }
-
-            100% {
-                background-position: 200% 0;
-            }
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.2);
-            }
-        }
-
-        .hero-bg {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url("img/produk/the-fath/the-fath-header.jpeg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .wa-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 999;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-            }
-
-            70% {
-                transform: scale(1.1);
-                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
-            }
-
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-            }
-        }
-
-        .tab-btn.active {
-            background-color: #f2d379;
-            color: white;
-            border-color: #eeff00;
-        }
-
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
-        }
-
-        .scrollbar-hide {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .swiper {
-            width: 100%;
-            padding-top: 50px;
-            padding-bottom: 50px;
-        }
-
-        .swiper-slide {
-            background-position: center;
-            background-size: cover;
-            width: 300px;
-            height: 400px;
-            border-radius: 15px;
-        }
-
-        .swiper-slide img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .gallery-img {
-            transition:
-                transform 0.3s ease,
-                filter 0.3s ease;
-            cursor: pointer;
-        }
-
-        .gallery-img:hover {
-            transform: scale(1.02);
-            filter: brightness(0.9);
-        }
-
-        #lightbox {
-            backdrop-filter: blur(5px);
-        }
-    </style>
 </head>
 
 <body class="font-sans text-gray-800 bg-gray-50 overflow-x-hidden">
@@ -443,6 +104,7 @@
                 <a href="#about" class="block py-2 hover:text-blue-600 transition">Tentang</a>
                 <a href="#keunggulan" class="block py-2 hover:text-blue-600 transition">Keunggulan</a>
                 <a href="#tipe" class="block py-2 hover:text-blue-600 transition">Produk</a>
+                <a href="#demo-3d-hib" class="block py-2 text-emerald-600 font-bold hover:text-emerald-700 transition flex items-center gap-1.5"><span class="inline-block animate-pulse">✨</span> Demo 3D</a>
                 <a href="#galeri" class="block py-2 hover:text-blue-600 transition">Galeri</a>
                 <a href="#kontak"
                     class="block mt-2 md:mt-0 bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition shadow-lg text-center">Hubungi
@@ -478,7 +140,7 @@
             <div class="flex flex-col md:flex-row items-center gap-12">
                 <div class="md:w-1/2" data-aos="fade-right">
                     <div class="relative">
-                        <img src="img/produk/the-fath/the-fath.jpeg" style="height: 621px;" alt="Family"
+                        <img src="img/produk/the-fath/the-fath.webp" style="height: 621px;" alt="Family"
                             class="rounded-2xl shadow-2xl w-full object-cover" />
                         <div
                             class="absolute -bottom-6 -right-6 bg-blue-900 text-white p-6 rounded-xl shadow-xl hidden md:block">
@@ -558,21 +220,29 @@
 
             <div id="wise" class="tab-content block animate-fade">
                 <div class="cards-wrapper">
-                    <div class="card card-modal" data-harga="645000000" style="--card-accent: #2563eb">
+                    <div class="card card-modal" data-harga="685000000" style="--card-accent: #2563eb">
                         <div class="card__shine"></div>
                         <div class="card__glow"></div>
                         <div class="card__content">
                             <div class="card__badge" style="background: #a31616">SOLD OUT</div>
-                            <div class="card__image"><img src="img/produk/the wise/the wise (1).jpeg" alt=""
+                            <div class="card__image"><img src="img/produk/the wise/the wise (1).webp" alt=""
                                     srcset="" /></div>
                             <div class="card__text">
                                 <p class="card__title">The Wise</p>
                                 <p class="card__description">Tipe 36/72 Standart. Pilihan tepat langsung huni.</p>
                                 <p class="card__description" style="font-size: 0.8em; margin-top: 5px">2 KT • 1 KM •
                                     1300W</p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 8px">
+                                    <a href="/the-wise-36.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; text-decoration: none" onclick="event.stopPropagation()">Detail &amp; Denah &rarr;</a>
+                                    <span style="font-size: 10px; color: #6b7280">LB 36 / LT 72</span>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-wise-36.webp" alt="Denah The Wise 36/72" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-wise-36.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah Tipe 36/72 · klik untuk ukuran penuh</div>
+                                </div>
                             </div>
                             <div class="card__footer">
-                                <div class="card__price">Rp 645 Jt</div>
+                                <div class="card__price">Rp 685 Jt</div>
                                 <a class="card__button"
                                     href="https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20The%20Wise%20Ready%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F"
                                     target="_blank" class="card__wa-btn">
@@ -583,21 +253,29 @@
                         </div>
                     </div>
 
-                    <div class="card card-modal" data-harga="595000000" style="--card-accent: #ca8a04">
+                    <div class="card card-modal" data-harga="695000000" style="--card-accent: #ca8a04">
                         <div class="card__shine"></div>
                         <div class="card__glow"></div>
                         <div class="card__content">
                             <div class="card__badge" style="background: #ca0404">SOLD OUT</div>
-                            <div class="card__image"><img src="img/produk/the wise/the wise.jpeg" alt="" srcset="" />
+                            <div class="card__image"><img src="img/produk/the wise/the wise.webp" alt="" srcset="" />
                             </div>
                             <div class="card__text">
                                 <p class="card__title">The Wise (Type B)</p>
-                                <p class="card__description">Tipe 36/78 (Tanah Panjang). Harga promo.</p>
-                                <p class="card__description" style="font-size: 0.8em; margin-top: 5px">2 KT • LT 78m²
+                                <p class="card__description">Tipe 38/84 (Tanah Panjang). Harga promo.</p>
+                                <p class="card__description" style="font-size: 0.8em; margin-top: 5px">2 KT • LT 84 m²
                                 </p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 8px">
+                                    <a href="/the-wise-38.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; text-decoration: none" onclick="event.stopPropagation()">Detail &amp; Denah &rarr;</a>
+                                    <span style="font-size: 10px; color: #6b7280">Tipe 38/84 · 7 x 12 m</span>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-wise-38.webp" alt="Denah tipe 38/84 The Wise" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-wise-38.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah tipe 38/84 (7x12) · 2 KT · LT 84 m²</div>
+                                </div>
                             </div>
                             <div class="card__footer">
-                                <div class="card__price">Rp 595 Jt</div>
+                                <div class="card__price">Rp 695 Jt</div>
                                 <a class="card__button"
                                     href="https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20The%20Wise%20Type%20B%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F"
                                     target="_blank" class="card__wa-btn">
@@ -611,21 +289,29 @@
 
             <div id="kaes" class="tab-content hidden animate-fade">
                 <div class="cards-wrapper">
-                    <div class="card card-modal" data-harga="820000000" style="--card-accent: #9333ea">
+                    <div class="card card-modal" data-harga="735000000" style="--card-accent: #9333ea">
                         <div class="card__shine"></div>
                         <div class="card__glow"></div>
                         <div class="card__content">
                             <div class="card__badge" style="background: #9333ea">3 KAMAR</div>
-                            <div class="card__image"><img src="img/produk/the kaes/the kaes (2).jpeg" alt=""
+                            <div class="card__image"><img src="img/produk/the kaes/the kaes (2).webp" alt=""
                                     srcset="" /></div>
                             <div class="card__text">
                                 <p class="card__title">Cluster The Kaes</p>
                                 <p class="card__description">Tipe 53/72. Rumah tumbuh dengan 3 kamar tidur.</p>
                                 <p class="card__description" style="font-size: 0.8em; margin-top: 5px">3 KT • 1 KM •
                                     1300W</p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 8px">
+                                    <a href="/the-kaes-54.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; text-decoration: none" onclick="event.stopPropagation()">Detail &amp; Denah &rarr;</a>
+                                    <a href="/the-kaes-54-72.html" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; text-decoration: none" onclick="event.stopPropagation()">Tipe Baru 6x12</a>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-kaes-54.webp" alt="Denah The Kaes 54/90 dua lantai" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-kaes-54.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah Tipe 54/90 · 2 lantai</div>
+                                </div>
                             </div>
                             <div class="card__footer">
-                                <div class="card__price">Rp 820 Jt</div>
+                                <div class="card__price">Rp 735 Jt</div>
 
                                 <a class="card__button"
                                     href="https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Kaes%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F"
@@ -645,13 +331,22 @@
                         <div class="card__glow"></div>
                         <div class="card__content">
                             <div class="card__badge" style="background: #af1e1e">SOLD OUT</div>
-                            <div class="card__image"><img src="img/produk/the trust/the trust (1).jpeg" alt=""
+                            <div class="card__image"><img src="img/produk/the trust/the trust (1).webp" alt=""
                                     srcset="" /></div>
                             <div class="card__text">
                                 <p class="card__title">Cluster The Trust</p>
                                 <p class="card__description">Tipe 50/91. Tanah luas 91m², lebar depan 7 meter.</p>
                                 <p class="card__description" style="font-size: 0.8em; margin-top: 5px">2 KT • LT 91m²
                                 </p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                                    <a href="/the-trust-48.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; text-decoration: none" onclick="event.stopPropagation()">48/90 &rarr;</a>
+                                    <a href="/the-trust-50.html" style="font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; text-decoration: none" onclick="event.stopPropagation()">50/91 &rarr;</a>
+                                    <a href="/the-trust-56.html" style="font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; text-decoration: none" onclick="event.stopPropagation()">56/105 &rarr;</a>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-trust-48.webp" alt="Denah The Trust tipe 48/90" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-trust-48.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah seri The Trust · 3 tipe (48 · 50 · 56)</div>
+                                </div>
                             </div>
                             <div class="card__footer">
                                 <div class="card__price">Rp 815 Jt</div>
@@ -674,16 +369,24 @@
                         <div class="card__content">
                             <div class="card__badge" style="background: #d4930a">TOP PICK</div>
                             <div class="card__image">
-                                <img src="img/produk/the-fath/the-fath.jpeg" alt="The Fath"
+                                <img src="img/produk/the-fath/the-fath.webp" alt="The Fath"
                                     onerror="this.src = 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80'"
                                     style="width: 100%; height: 100%; object-fit: cover" />
                             </div>
                             <div class="card__text">
                                 <p class="card__title">Cluster The Fath</p>
-                                <p class="card__description">Tipe 45/72. Cluster eksklusif terbaru dengan konsep Smart &
+                                <p class="card__description">Tipe 54/72 (6 x 12 m). Cluster eksklusif terbaru dengan konsep Smart &
                                     Green Living.</p>
                                 <p class="card__description" style="font-size: 0.8em; margin-top: 5px">2 KT • 1 KM • LT
                                     72m²</p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 8px">
+                                    <a href="/the-oso-45.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; text-decoration: none" onclick="event.stopPropagation()">Detail &amp; Denah &rarr;</a>
+                                    <span style="font-size: 10px; color: #6b7280">6 x 12 m</span>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-oso-45.webp" alt="Denah The Fath Tipe 54/72" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-oso-45.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah Tipe 54/72 · 2 KT</div>
+                                </div>
                             </div>
                             <div class="card__footer">
                                 <div class="card__price" style="color: #d4930a">Rp 590 Jt an</div>
@@ -713,21 +416,35 @@
                         <div class="card__content">
                             <div class="card__badge" style="background: #059669">EST 500 JT-AN</div>
                             <div class="card__image">
-                                <img src="img/produk/the-hib/the-hib.jpg" alt="Cluster The Hib The OSO"
+                                <img src="img/produk/the-hib/the-hib.webp" alt="Cluster The Hib The OSO"
                                     style="width: 100%; height: 100%; object-fit: cover" />
                             </div>
                             <div class="card__text">
                                 <p class="card__title">Cluster The Hib</p>
                                 <p class="card__description">Tipe 43/72. Free Kanopi, Tandon Tanam, Pompa Air & Carport Full Keramik.</p>
                                 <p class="card__description" style="font-size: 0.8em; margin-top: 5px; color: #047857; font-weight: 600;">2 KT • 1 KM • Strauss 6 Titik (4m) • 1300W</p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 8px">
+                                    <a href="/the-oso-waru-43.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; text-decoration: none" onclick="event.stopPropagation()">Denah 2026 &rarr;</a>
+                                    <span style="font-size: 10px; color: #6b7280">versi terbaru</span>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-oso-waru-43.webp" alt="Denah The Oso Waru Tipe 43/72 2026" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-oso-waru-43.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah Tipe 43/72 (6x12) · update Okt 2026</div>
+                                </div>
                             </div>
                             <div class="card__footer">
                                 <div class="card__price" style="color: #059669">Rp 500 Jt an</div>
-                                <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <button type="button"
+                                        style="font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; background: #059669; color: #ffffff; border: none; cursor: pointer; transition: 0.2s;"
+                                        onclick="event.stopPropagation(); document.getElementById('demo-3d-hib').scrollIntoView({behavior:'smooth'});"
+                                        title="Buka Demo 3D Interaktif The Hib">
+                                        🎮 3D Demo
+                                    </button>
                                     <a href="/the-hib.html"
-                                        style="font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 8px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; text-decoration: none; transition: 0.2s;"
+                                        style="font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; text-decoration: none; transition: 0.2s;"
                                         onclick="event.stopPropagation()">
-                                        Detail & Denah &rarr;
+                                        Detail &rarr;
                                     </a>
                                     <a class="card__button"
                                         href="https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Hib%20(Tipe%2043/72)%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F"
@@ -749,13 +466,21 @@
                         <div class="card__content">
                             <div class="card__badge" style="background: #4f46e5">2 LANTAI • EST 700 JT</div>
                             <div class="card__image">
-                                <img src="img/produk/the-boulevard/the-boulevard.jpg" alt="Cluster The Boulevard The OSO"
+                                <img src="img/produk/the-boulevard/the-boulevard.webp" alt="Cluster The Boulevard The OSO"
                                     style="width: 100%; height: 100%; object-fit: cover" />
                             </div>
                             <div class="card__text">
                                 <p class="card__title">The Boulevard</p>
                                 <p class="card__description">Tipe 69/72 (2 Lantai). Free Pagar Depan, Tandon, Pompa & Balkon.</p>
                                 <p class="card__description" style="font-size: 0.8em; margin-top: 5px; color: #4338ca; font-weight: 600;">3 KT • 3 KM • Strauss 10 Titik (4m) • 1300W</p>
+                                <div class="card__meta" style="margin-top: 8px; display: flex; align-items: center; gap: 8px">
+                                    <a href="/the-boulevard-69.html" class="card__detail" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; text-decoration: none" onclick="event.stopPropagation()">Denah 2026 &rarr;</a>
+                                    <a href="/the-oso-waru-53.html" style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; text-decoration: none" onclick="event.stopPropagation()">Tipe 53 &rarr;</a>
+                                </div>
+                                <div class="card__denah" style="margin-top: 8px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #fff">
+                                    <img src="img/denah/thumb/the-boulevard-69.webp" alt="Denah The Boulevard 69/72 lantai 1 dan 2" loading="lazy" style="display: block; width: 100%; max-height: 150px; object-fit: contain; padding: 4px" onclick="event.stopPropagation(); window.open('/the-boulevard-69.html', '_self')">
+                                    <div style="font-size: 9px; text-align: center; padding: 3px; color: #6b7280; border-top: 1px solid #f3f4f6">Denah Lantai 1 &amp; 2 · Lb. 69 / Lt. 72</div>
+                                </div>
                             </div>
                             <div class="card__footer">
                                 <div class="card__price" style="color: #4f46e5">Rp 700 Jt an</div>
@@ -1476,7 +1201,7 @@
                 <div class="fath-tc">
                     <div class="fath-tc-hero">
                         <div class="fath-ribbon">✨ New Launching</div>
-                        <img src="img/produk/the-hib/the-hib.jpg" alt="Cluster The Hib The OSO" />
+                        <img src="img/produk/the-hib/the-hib.webp" alt="Cluster The Hib The OSO" />
                         <div class="fath-tc-hero-ov"></div>
                     </div>
                     <div class="fath-tc-body">
@@ -1538,6 +1263,9 @@
                             <a class="fath-btn-gold text-center" href="/the-hib.html">
                                 Info Lengkap &amp; Denah
                             </a>
+                            <a class="fath-btn-gold text-center" href="#demo-3d-hib" style="background: linear-gradient(135deg, #059669, #047857); border-color: #10b981; color: #ffffff;">
+                                🎮 Demo 3D (6x12m)
+                            </a>
                             <button class="fath-btn-outline"
                                 onclick="window.open('https://wa.me/6281231186234?text=Halo,%20saya%20tertarik%20dengan%20Cluster%20The%20Hib%20(Tipe%2043/72)%20di%20The%20OSO.%20Boleh%20info%20lebih%20lanjut%3F', '_blank')">💬
                                 WA</button>
@@ -1549,7 +1277,7 @@
                 <div class="fath-tc">
                     <div class="fath-tc-hero">
                         <div class="fath-ribbon">👑 2 Lantai Premium</div>
-                        <img src="img/produk/the-boulevard/the-boulevard.jpg" alt="Cluster The Boulevard The OSO" />
+                        <img src="img/produk/the-boulevard/the-boulevard.webp" alt="Cluster The Boulevard The OSO" />
                         <div class="fath-tc-hero-ov"></div>
                     </div>
                     <div class="fath-tc-body">
@@ -1620,6 +1348,193 @@
             </div>
         </div>
     </section>
+
+    <!-- ============================================== -->
+    <!-- 3D INTERACTIVE VIRTUAL TOUR - CLUSTER THE HIB -->
+    <!-- ============================================== -->
+    <section id="demo-3d-hib" class="py-20 bg-slate-950 text-white relative overflow-hidden border-t border-b border-emerald-900/30">
+        <!-- Ambient background glow -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 sm:px-6 relative z-10 max-w-7xl">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>3D Interactive Architecture · Real Scale</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
+                    Virtual Tour 3D <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">Cluster The Hib</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                    Eksplorasi bentuk fisik bangunan berskala nyata: <strong class="text-emerald-300">Luas Tanah 6 × 12 Meter</strong> (72m²) dengan kemegahan <strong class="text-amber-300">Tinggi Plafon 4.0 Meter</strong>, carport full keramik berkanopi, dan denah ruangan efisien.
+                </p>
+
+                <!-- Key Highlights Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-200">
+                        📐 Dimensi 6 × 12m
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-950/80 border border-emerald-600/40 text-emerald-300">
+                        ⭐ Plafon 4.0 Meter
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-200">
+                        🚗 Free Kanopi + Carport Keramik
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-200">
+                        🏗️ Strauss Pile 6 Titik (4m)
+                    </span>
+                </div>
+            </div>
+
+            <!-- 3D Viewport Box -->
+            <div id="the-hib-3d-box" class="relative rounded-3xl bg-slate-900/90 border border-emerald-500/20 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                
+                <!-- Top Toolbar: Mode Switcher & Presets -->
+                <div class="p-3 sm:p-4 bg-slate-950/80 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3 relative z-20">
+                    <!-- Modes Switcher -->
+                    <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                        <button id="btn-mode-fasad" class="hib-mode-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-md">
+                            <span>🏠</span> Fasad &amp; Eksterior
+                        </button>
+                        <button id="btn-mode-interior" class="hib-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-800/80 text-gray-300 hover:text-white">
+                            <span>✂️</span> Potong Atap (Interior 4m)
+                        </button>
+                        <button id="btn-mode-denah" class="hib-mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-800/80 text-gray-300 hover:text-white">
+                            <span>📐</span> Proyeksi Denah (6x12)
+                        </button>
+                    </div>
+
+                    <!-- Room Quick Focus Chips -->
+                    <div class="hidden lg:flex items-center gap-1.5 overflow-x-auto text-xs font-medium">
+                        <span class="text-gray-500 text-[11px] font-semibold mr-1">Fokus Ruangan:</span>
+                        <button data-cam-preset="depan" class="px-2.5 py-1 rounded-md bg-slate-800/70 hover:bg-slate-700 text-gray-300 hover:text-white transition">Depan</button>
+                        <button data-cam-preset="carport" class="px-2.5 py-1 rounded-md bg-slate-800/70 hover:bg-slate-700 text-gray-300 hover:text-white transition">Carport</button>
+                        <button data-cam-preset="tamu" class="px-2.5 py-1 rounded-md bg-slate-800/70 hover:bg-slate-700 text-gray-300 hover:text-white transition">R. Tamu (4m)</button>
+                        <button data-cam-preset="kamar1" class="px-2.5 py-1 rounded-md bg-slate-800/70 hover:bg-slate-700 text-gray-300 hover:text-white transition">K. Utama</button>
+                        <button data-cam-preset="kamar2" class="px-2.5 py-1 rounded-md bg-slate-800/70 hover:bg-slate-700 text-gray-300 hover:text-white transition">K. Tidur 2</button>
+                        <button data-cam-preset="dapur" class="px-2.5 py-1 rounded-md bg-slate-800/70 hover:bg-slate-700 text-gray-300 hover:text-white transition">Dapur / Taman</button>
+                    </div>
+
+                    <!-- Right Quick Tools -->
+                    <div class="flex items-center gap-1.5 ml-auto">
+                        <button id="btn-toggle-daynight" title="Ubah Waktu Siang / Malam" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold transition border border-slate-700 flex items-center gap-1">
+                            🌙 Malam
+                        </button>
+                        <button id="btn-toggle-dimensi" title="Tampilkan / Sembunyikan Garis Ukuran" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-semibold transition border border-slate-700 flex items-center gap-1">
+                            📏 Dimensi
+                        </button>
+                        <button id="btn-toggle-rotate" title="Putar Otomatis" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs transition border border-slate-700">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                        <button id="btn-reset-cam" title="Reset Posisi Kamera" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs transition border border-slate-700">
+                            <i class="fa-solid fa-house"></i>
+                        </button>
+                        <button id="btn-fullscreen" title="Layar Penuh" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 text-xs transition border border-slate-700">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D Canvas Container -->
+                <div id="the-hib-3d-container" class="w-full h-[520px] sm:h-[600px] md:h-[660px] relative cursor-grab active:cursor-grabbing select-none">
+                    <canvas id="the-hib-3d-canvas" class="w-full h-full block"></canvas>
+
+                    <!-- Loading Screen -->
+                    <div id="the-hib-3d-loader" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center gap-3 z-30 transition-opacity duration-300">
+                        <div class="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
+                        <span class="text-sm font-semibold text-emerald-400">Memuat Model 3D The Hib...</span>
+                        <span class="text-xs text-gray-500">Skala 6x12m · Plafon 4.0m</span>
+                    </div>
+
+                    <!-- Room Info Card Overlay (Bottom Left) -->
+                    <div class="absolute bottom-4 left-4 max-w-sm sm:max-w-md bg-slate-950/85 backdrop-blur-md p-4 rounded-2xl border border-slate-800/90 shadow-2xl z-20 pointer-events-auto">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 id="hib-room-title" class="font-bold text-white text-sm sm:text-base">Fasad Minimalis Modern (The Hib)</h3>
+                            <span id="hib-room-size" class="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800/60">
+                                6.0 × 12.0m
+                            </span>
+                        </div>
+                        <p id="hib-room-desc" class="text-xs text-gray-400 mb-3 leading-relaxed">
+                            Arsitektur modern tropis dengan kanopi baja hitam kokoh, dinding panel bergaris aksen estetik, jendela lengkung elegan, dan pencahayaan sconce hangat.
+                        </p>
+                        <div id="hib-room-features" class="flex flex-wrap gap-1.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-800/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Kanopi Baja Hitam
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-800/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Pintu Kayu &amp; Portal Granit
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-950/70 text-emerald-300 border border-emerald-800/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Pondasi Strauss Pile 4m
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Instructions Tag (Bottom Right) -->
+                    <div class="hidden sm:flex absolute bottom-4 right-4 items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/75 backdrop-blur-sm border border-slate-800 text-[11px] text-gray-400 z-10 pointer-events-none">
+                        <i class="fa-solid fa-hand-pointer text-emerald-400"></i>
+                        <span>Putar: Klik &amp; Geser · Zoom: Scroll · Geser Posisi: Klik Kanan</span>
+                    </div>
+                </div>
+
+                <!-- Bottom Reference & Blueprint Strip -->
+                <div class="bg-slate-950/95 border-t border-slate-800/80 p-4 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Fasad the-hib.jpg Reference -->
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition group cursor-pointer"
+                        onclick="openLightbox({src: 'img/produk/the-hib/the-hib.webp', alt: 'Fasad Arsitektur Cluster The Hib (Tipe 43/72) · Developer The OSO'})">
+                        <img src="img/produk/the-hib/the-hib.webp" alt="Fasad The Hib" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-700 group-hover:scale-105 transition" />
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-0.5">Gambar Acuan Fasad</span>
+                            <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition">the-hib.jpg (Render Asli)</h4>
+                            <p class="text-xs text-gray-400 mt-0.5 line-clamp-2">Fasad 1 lantai modern minimalis dengan kanopi, carport keramik, dan lampu sconce.</p>
+                            <span class="text-[11px] font-semibold text-emerald-400 inline-flex items-center gap-1 mt-1">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk perbesar
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Denah denah-the-hib.png Reference -->
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition group cursor-pointer"
+                        onclick="openLightbox({src: 'img/produk/the-hib/denah-the-hib.webp', alt: 'Denah Rumah Arsitektur The Hib (Lb. 43 / Lt. 72 Dimensi 6x12m) · The OSO'})">
+                        <img src="img/produk/the-hib/denah-the-hib.webp" alt="Denah The Hib" class="w-20 h-20 rounded-xl object-cover shrink-0 border border-slate-700 group-hover:scale-105 transition bg-white" />
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-0.5">Denah Arsitektur 6x12</span>
+                            <h4 class="text-sm font-bold text-white group-hover:text-emerald-300 transition">denah-the-hib.png</h4>
+                            <p class="text-xs text-gray-400 mt-0.5 line-clamp-2">2 KT, 1 KM, Carport Mobil, Ruang Tamu luas, Dapur, &amp; Halaman Belakang.</p>
+                            <span class="text-[11px] font-semibold text-emerald-400 inline-flex items-center gap-1 mt-1">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk perbesar
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Consultation / WA CTA -->
+                    <div class="flex flex-col justify-between p-3.5 rounded-2xl bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-600/30">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Harga Perdana</span>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800/80">Tipe 43/72</span>
+                            </div>
+                            <div class="text-xl font-extrabold text-white">Est Rp 500 Juta <span class="text-xs text-amber-300 font-semibold">Kecil</span></div>
+                            <p class="text-[11px] text-gray-400 mt-1">Strauss Pile 6 Titik (4m), Foot Plat Cakar Ayam, &amp; Extra Utility Lengkap.</p>
+                        </div>
+                        <div class="mt-3 flex items-center gap-2">
+                            <a href="https://wa.me/6281231186234?text=Halo,%20saya%20sudah%20melihat%20demo%203D%20Cluster%20The%20Hib%20(6x12m)%20di%20website%20The%20OSO.%20Boleh%20minta%20info%20pricelist,%20ketersediaan%20unit,%20dan%20jadwal%20survei%20lokasi%3F" target="_blank"
+                                class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center transition shadow-md flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Tanya via WA
+                            </a>
+                            <a href="/the-hib.html" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-gray-200 font-semibold text-xs text-center transition border border-slate-700">
+                                Detail Unit &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
     <section id="keunggulan" class="py-20 bg-white">
         <div class="container mx-auto px-6 text-center">
             <h2 class="text-3xl font-bold text-gray-800 mb-12" data-aos="fade-up">Kenapa Investasi di Sini?</h2>
@@ -1768,7 +1683,7 @@
                         <div class="swiper-slide">
                             <div class="relative group">
                                 <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                    onclick="openLightbox(this)" src="img/produk/the-hib/the-hib.jpg" alt="Tipe The Hib (43/72)"
+                                    onclick="openLightbox(this)" src="img/produk/the-hib/the-hib.webp" alt="Tipe The Hib (43/72)"
                                     loading="lazy" />
                                 <div class="absolute bottom-0 left-0 bg-black/60 w-full p-2 text-center rounded-b-xl text-white text-xs font-semibold">
                                     The Hib (Tipe 43/72) ✨</div>
@@ -1777,7 +1692,7 @@
                         <div class="swiper-slide">
                             <div class="relative group">
                                 <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                    onclick="openLightbox(this)" src="img/produk/the-boulevard/the-boulevard.jpg" alt="The Boulevard (69/72 2 Lantai)"
+                                    onclick="openLightbox(this)" src="img/produk/the-boulevard/the-boulevard.webp" alt="The Boulevard (69/72 2 Lantai)"
                                     loading="lazy" />
                                 <div class="absolute bottom-0 left-0 bg-black/60 w-full p-2 text-center rounded-b-xl text-white text-xs font-semibold">
                                     The Boulevard (2 Lantai) 👑</div>
@@ -1853,37 +1768,37 @@
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (1).jpeg" alt="Kolam Renang"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (1).webp" alt="Kolam Renang"
                                 loading="lazy" />
                         </div>
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (2).jpeg" alt="Kolam Renang"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (2).webp" alt="Kolam Renang"
                                 loading="lazy" />
                         </div>
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (3).jpeg" alt="Kolam Renang"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (3).webp" alt="Kolam Renang"
                                 loading="lazy" />
                         </div>
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (4).jpeg" alt="Taman Bermain"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (4).webp" alt="Taman Bermain"
                                 loading="lazy" />
                         </div>
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (5).jpeg" alt="Club House"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (5).webp" alt="Club House"
                                 loading="lazy" />
                         </div>
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (6).jpeg" alt="Kolam Renang"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (6).webp" alt="Kolam Renang"
                                 loading="lazy" />
                         </div>
                         <div class="swiper-slide">
                             <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-lg cursor-pointer"
-                                onclick="openLightbox(this)" src="img/fitur/fitur (7).jpeg" alt="Kolam renang"
+                                onclick="openLightbox(this)" src="img/fitur/fitur (7).webp" alt="Kolam renang"
                                 loading="lazy" />
                         </div>
                     </div>
@@ -1940,7 +1855,7 @@
 
             <h2 class="text-lg font-bold mb-3">Simulasi KPR</h2>
 
-            <label for="harga">Haga</label>
+            <label for="harga">Harga</label>
             <input id="harga" type="number" readonly placeholder="Harga Rumah" class="w-full border p-2 mb-2" />
             <label for="dp">DP(%)</label>
             <input id="dp" type="number" placeholder="DP (%)" value="10" class="w-full border p-2 mb-2" />
@@ -1991,244 +1906,19 @@
     </a>
     <!-- MODAL SIMULASI KPR -->
 
-    <script src="js/aos.js"></script>
-    <script>
-        const btn = document.getElementById("menuBtn");
-        const menu = document.getElementById("navMenu");
+    <script src="js/aos.js" defer></script>
+    <script src="js/swiper-bundle.min.js" defer></script>
+    <script src="js/main.js" defer></script>
 
-        btn.addEventListener("click", () => {
-            if (menu.classList.contains("hidden")) {
-                menu.classList.remove("hidden");
-                menu.classList.add("flex");
-            } else {
-                menu.classList.add("hidden");
-                menu.classList.remove("flex");
-            }
-        });
+    <!-- Scroll-to-Top Button -->
+    <button id="scrollTopBtn" title="Kembali ke atas" aria-label="Scroll ke atas">
+        &#8679;
+    </button>
 
-        menu.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                if (window.innerWidth < 768) {
-                    menu.classList.add("hidden");
-                    menu.classList.remove("flex");
-                }
-            });
-        });
-        AOS.init({
-            once: true,
-            offset: 100,
-        });
-
-        function switchTab(tabId) {
-            document.querySelectorAll(".tab-content").forEach((el) => {
-                el.classList.add("hidden");
-                el.classList.remove("block");
-            });
-            const targetEl = document.getElementById(tabId);
-            if (targetEl) {
-                targetEl.classList.remove("hidden");
-                targetEl.classList.add("block");
-            }
-
-            // Reset button styles
-            document.querySelectorAll(".tab-btn").forEach((btn) => {
-                btn.classList.remove(
-                    "active", 
-                    "border-blue-600", "text-blue-600", 
-                    "border-purple-600", "text-purple-600", 
-                    "border-blue-800", "text-blue-800",
-                    "border-yellow-500", "text-yellow-600",
-                    "border-emerald-600", "text-emerald-600",
-                    "border-indigo-600", "text-indigo-600"
-                );
-            });
-
-            const activeBtn = document.querySelector(`button[onclick*="switchTab('${tabId}')"]`);
-            if (activeBtn) {
-                activeBtn.classList.add("active");
-
-                if (tabId === "wise") {
-                    activeBtn.classList.add("border-blue-600", "text-blue-600");
-                } else if (tabId === "kaes") {
-                    activeBtn.classList.add("border-purple-600", "text-purple-600");
-                } else if (tabId === "trust") {
-                    activeBtn.classList.add("border-blue-800", "text-blue-800");
-                } else if (tabId === "fath") {
-                    activeBtn.classList.add("border-yellow-500", "text-yellow-600");
-                } else if (tabId === "hib") {
-                    activeBtn.classList.add("border-emerald-600", "text-emerald-600");
-                } else if (tabId === "boulevard") {
-                    activeBtn.classList.add("border-indigo-600", "text-indigo-600");
-                }
-            }
-        }
-        const lightbox = document.getElementById("lightbox");
-        const lightboxImg = document.getElementById("lightbox-img");
-        const lightboxCaption = document.getElementById("lightbox-caption");
-
-        function openLightbox(element) {
-            lightboxImg.src = element.src;
-            lightboxCaption.innerText = element.alt;
-
-            lightbox.classList.remove("hidden");
-            setTimeout(() => {
-                lightbox.classList.remove("opacity-0");
-            }, 10);
-        }
-
-        function closeLightbox() {
-            lightbox.classList.add("opacity-0");
-            setTimeout(() => {
-                lightbox.classList.add("hidden");
-            }, 300);
-        }
-
-        const swiperCommonSettings = {
-            slidesPerView: 1.2,
-            spaceBetween: 20,
-            loop: true,
-
-            centeredSlides: true,
-            grabCursor: true,
-            speed: 800,
-
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-
-            autoplay: {
-                delay: 3000,
-                disableOnInteraction: false,
-            },
-
-            breakpoints: {
-                640: { slidesPerView: 2.2 },
-                1024: { slidesPerView: 3.2 },
-            },
-        };
-
-        // Slider 1
-        const swiper1 = new Swiper(".mySwiper-lingkungan", {
-            ...swiperCommonSettings,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: false,
-            },
-            breakpoints: {
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-            },
-        });
-
-        // Slider 2
-        const swiper2 = new Swiper(".mySwiper-fasilitas", {
-            ...swiperCommonSettings,
-            autoplay: {
-                delay: 3000,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: false,
-            },
-            breakpoints: {
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-            },
-        });
-
-        // Slider 3
-        const swiper3 = new Swiper(".mySwiper-unit", {
-            ...swiperCommonSettings,
-            autoplay: {
-                delay: 3500,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: false,
-            },
-            breakpoints: {
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 4 },
-            },
-        });
-        const swiper4 = new Swiper(".mySwiper-fitur", {
-            ...swiperCommonSettings,
-            autoplay: {
-                delay: 3500,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: false,
-            },
-
-            breakpoints: {
-                640: { slidesPerView: 2 },
-                1024: { slidesPerView: 4 },
-            },
-        });
-
-        const modal = document.getElementById("modalKPR");
-        const closeModal = document.getElementById("closeModal");
-
-        // buka modal + isi harga dari tombol
-        document.querySelectorAll(".card-modal").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const harga = btn.dataset.harga;
-                document.getElementById("harga").value = harga;
-
-                modal.classList.remove("hidden");
-                modal.classList.add("flex");
-
-                hitungKPR();
-            });
-        });
-
-        // tutup modal
-        closeModal.addEventListener("click", () => {
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        });
-
-        // klik luar modal = tutup
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) {
-                modal.classList.add("hidden");
-                modal.classList.remove("flex");
-            }
-        });
-
-        // ===== HITUNG KPR =====
-        function formatRupiah(angka) {
-            return "Rp " + Math.round(angka).toLocaleString("id-ID");
-        }
-
-        function hitungKPR() {
-            const harga = parseFloat(document.getElementById("harga").value) || 0;
-            const dpPersen = parseFloat(document.getElementById("dp").value) || 0;
-            const bungaTahunan = parseFloat(document.getElementById("bunga").value) || 0;
-            const tenorTahun = parseFloat(document.getElementById("tenor").value) || 0;
-
-            if (harga <= 0) return;
-
-            const dp = harga * (dpPersen / 100);
-            const pinjaman = harga - dp;
-
-            const bungaBulanan = bungaTahunan / 100 / 12;
-            const jumlahBulan = tenorTahun * 12;
-
-            let cicilan = 0;
-            if (bungaBulanan > 0) {
-                cicilan = (pinjaman * (bungaBulanan * Math.pow(1 + bungaBulanan, jumlahBulan))) / (Math.pow(1 + bungaBulanan, jumlahBulan) - 1);
-            } else {
-                cicilan = pinjaman / jumlahBulan;
-            }
-
-            document.getElementById("hasilDP").innerText = formatRupiah(dp);
-            document.getElementById("hasilPinjaman").innerText = formatRupiah(pinjaman);
-            document.getElementById("hasilCicilan").innerText = formatRupiah(cicilan) + " / bulan";
-        }
-
-        // auto hitung saat input berubah
-        ["harga", "dp", "bunga", "tenor"].forEach((id) => {
-            document.getElementById(id).addEventListener("input", hitungKPR);
-        });
-    </script>
+    <!-- Three.js (r128) & OrbitControls for Cluster The Hib 3D Virtual Tour -->
+    <script src="lib/three/three.min.js" defer></script>
+    <script src="lib/three/OrbitControls.js" defer></script>
+    <script src="js/the-hib-3d.js" defer></script>
 </body>
 
 </html>

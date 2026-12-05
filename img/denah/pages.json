@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "the-oso-45",
+    "name": "The Oso",
+    "tipe": "Tipe 45/72",
+    "cluster": "Cluster The Fath",
+    "lb": 45,
+    "lt": 72,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-oso-45.webp",
+    "denah_size": [
+      1400,
+      2082
+    ],
+    "harga": "590000000"
+  },
+  {
+    "slug": "the-trust-48",
+    "name": "The Trust 48",
+    "tipe": "Tipe 48/90",
+    "cluster": "Cluster The Trust",
+    "lb": 48,
+    "lt": 90,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-trust-48.webp",
+    "denah_size": [
+      875,
+      1540
+    ],
+    "harga": "815000000"
+  },
+  {
+    "slug": "the-trust-50",
+    "name": "The Trust 50",
+    "tipe": "Tipe 50/91",
+    "cluster": "Cluster The Trust",
+    "lb": 50,
+    "lt": 91,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-trust-50.webp",
+    "denah_size": [
+      915,
+      1497
+    ],
+    "harga": "815000000"
+  },
+  {
+    "slug": "the-trust-56",
+    "name": "The Trust 56",
+    "tipe": "Tipe 56/105",
+    "cluster": "Cluster The Trust",
+    "lb": 56,
+    "lt": 105,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-trust-56.webp",
+    "denah_size": [
+      914,
+      1473
+    ],
+    "harga": "950000000"
+  },
+  {
+    "slug": "the-kaes-54",
+    "name": "The Kaes 54",
+    "tipe": "Tipe 54/90",
+    "cluster": "Cluster The Kaes",
+    "lb": 54,
+    "lt": 90,
+    "kt": 2,
+    "km": 2,
+    "denah": "img/denah/webp/the-kaes-54.webp",
+    "denah_size": [
+      1400,
+      1895
+    ],
+    "harga": "820000000"
+  },
+  {
+    "slug": "the-kaes-ruko",
+    "name": "Ruko The Kaes",
+    "tipe": "Ruko 5 x 10",
+    "cluster": "Cluster The Kaes",
+    "lb": 75,
+    "lt": 50,
+    "kt": 0,
+    "km": 1,
+    "denah": "img/denah/webp/the-kaes-ruko.webp",
+    "denah_size": [
+      858,
+      1430
+    ],
+    "harga": "900000000"
+  },
+  {
+    "slug": "the-wise-36",
+    "name": "The Wise 36",
+    "tipe": "Tipe 36/72",
+    "cluster": "Cluster The Wise",
+    "lb": 36,
+    "lt": 72,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-wise-36.webp",
+    "denah_size": [
+      905,
+      1506
+    ],
+    "harga": "645000000"
+  },
+  {
+    "slug": "the-wise-38",
+    "name": "The Wise 38",
+    "tipe": "Tipe 38/84",
+    "cluster": "Cluster The Wise",
+    "lb": 38,
+    "lt": 84,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-wise-38.webp",
+    "denah_size": [
+      913,
+      1390
+    ],
+    "harga": "695000000"
+  },
+  {
+    "slug": "the-wise-42",
+    "name": "The Wise 42",
+    "tipe": "Tipe 42/96",
+    "cluster": "Cluster The Wise",
+    "lb": 42,
+    "lt": 96,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-wise-42.webp",
+    "denah_size": [
+      895,
+      1262
+    ],
+    "harga": "735000000"
+  },
+  {
+    "slug": "the-oso-waru-43",
+    "name": "The Oso Waru 43",
+    "tipe": "Tipe 43/72",
+    "cluster": "Cluster The Oso Waru",
+    "lb": 43,
+    "lt": 72,
+    "kt": 2,
+    "km": 1,
+    "denah": "img/denah/webp/the-oso-waru-43.webp",
+    "denah_size": [
+      1400,
+      1824
+    ],
+    "harga": "500000000"
+  },
+  {
+    "slug": "the-oso-waru-53",
+    "name": "The Oso Waru 53",
+    "tipe": "Tipe 53/72",
+    "cluster": "Cluster The Oso Waru",
+    "lb": 53,
+    "lt": 72,
+    "kt": 3,
+    "km": 2,
+    "denah": "img/denah/webp/the-oso-waru-53.webp",
+    "denah_size": [
+      1400,
+      1324
+    ],
+    "harga": "650000000"
+  },
+  {
+    "slug": "the-boulevard-69",
+    "name": "The Boulevard 69",
+    "tipe": "Tipe 69/72 (2 Lantai)",
+    "cluster": "Cluster The Boulevard",
+    "lb": 69,
+    "lt": 72,
+    "kt": 3,
+    "km": 3,
+    "denah": "img/denah/webp/the-boulevard-69.webp",
+    "denah_size": [
+      1400,
+      1294
+    ],
+    "harga": "700000000"
+  }
+]

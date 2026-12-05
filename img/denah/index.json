@@ -1,0 +1,222 @@
+[
+  {
+    "tipe": "Lb. 45 (6x7,5) / Lt. 72 (6x12)",
+    "cluster": "The Fath (The Oso)",
+    "luas_tanah": 72,
+    "luas_bangunan": 45,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 2,
+    "sumber": "PK THE OSO WARU_20260708.pdf",
+    "halaman": 13,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "the-oso-45-6x7.5.jpg",
+    "width": 1400,
+    "height": 2082,
+    "bytes": 309526
+  },
+  {
+    "tipe": "Type 54 (6x15)",
+    "cluster": "The Kaes",
+    "luas_tanah": 90,
+    "luas_bangunan": 54,
+    "kamar_tidur": 2,
+    "kamar_mandi": 2,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 18,
+    "lantai": [
+      "Lantai 1",
+      "Lantai 2"
+    ],
+    "file": "type-54-6x15.jpg",
+    "width": 1852,
+    "height": 2508,
+    "bytes": 494487
+  },
+  {
+    "tipe": "Ruko 5x10",
+    "cluster": "The Kaes",
+    "luas_tanah": 50,
+    "luas_bangunan": 75,
+    "kamar_tidur": null,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 20,
+    "lantai": [
+      "Lantai 1",
+      "Lantai 2"
+    ],
+    "file": "ruko-5x10.jpg",
+    "width": 858,
+    "height": 1430,
+    "bytes": 137760
+  },
+  {
+    "tipe": "Lb. 43 / Lt. 72 (6x12)",
+    "cluster": "The Oso Waru",
+    "luas_tanah": 72,
+    "luas_bangunan": 43,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "PK NUB THE OSO WARU OKTOBER 2026.pdf",
+    "halaman": 13,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "nub-lb43-6x12.jpg",
+    "width": 1491,
+    "height": 1943,
+    "bytes": 373954
+  },
+  {
+    "tipe": "Lb. 53 / Lt. 72 (6x12)",
+    "cluster": "The Oso Waru",
+    "luas_tanah": 72,
+    "luas_bangunan": 53,
+    "kamar_tidur": 3,
+    "kamar_mandi": 2,
+    "carport": 1,
+    "sumber": "PK NUB THE OSO WARU OKTOBER 2026.pdf",
+    "halaman": 15,
+    "lantai": [
+      "Lantai 1",
+      "Lantai 2"
+    ],
+    "file": "nub-lb53-6x12.jpg",
+    "width": 1491,
+    "height": 1411,
+    "bytes": 359305
+  },
+  {
+    "tipe": "Lb. 69 / Lt. 72 (6x12)",
+    "cluster": "The Oso Waru",
+    "luas_tanah": 72,
+    "luas_bangunan": 69,
+    "kamar_tidur": 3,
+    "kamar_mandi": 3,
+    "carport": 1,
+    "sumber": "PK NUB THE OSO WARU OKTOBER 2026.pdf",
+    "halaman": 14,
+    "lantai": [
+      "Lantai 1",
+      "Lantai 2"
+    ],
+    "file": "nub-lb69-6x12.jpg",
+    "width": 1500,
+    "height": 1387,
+    "bytes": 349313
+  },
+  {
+    "tipe": "Type 48 (6x15)",
+    "cluster": "The Trust",
+    "luas_tanah": 90,
+    "luas_bangunan": 48,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 6,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "type-48-6x15.jpg",
+    "width": 875,
+    "height": 1540,
+    "bytes": 234060
+  },
+  {
+    "tipe": "Type 50 (7x13)",
+    "cluster": "The Trust",
+    "luas_tanah": 91,
+    "luas_bangunan": 50,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 7,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "type-50-7x13.jpg",
+    "width": 915,
+    "height": 1497,
+    "bytes": 235304
+  },
+  {
+    "tipe": "Type 56 (7x15)",
+    "cluster": "The Trust",
+    "luas_tanah": 105,
+    "luas_bangunan": 56,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 8,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "type-56-7x15.jpg",
+    "width": 914,
+    "height": 1473,
+    "bytes": 232689
+  },
+  {
+    "tipe": "Type 36 (6x12)",
+    "cluster": "The Wise",
+    "luas_tanah": 72,
+    "luas_bangunan": 36,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 24,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "type-36-6x12.jpg",
+    "width": 905,
+    "height": 1506,
+    "bytes": 194719
+  },
+  {
+    "tipe": "Type 38 (7x12)",
+    "cluster": "The Wise",
+    "luas_tanah": 84,
+    "luas_bangunan": 38,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 25,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "type-38-7x12.jpg",
+    "width": 913,
+    "height": 1390,
+    "bytes": 198016
+  },
+  {
+    "tipe": "Type 42 (8x12)",
+    "cluster": "The Wise",
+    "luas_tanah": 96,
+    "luas_bangunan": 42,
+    "kamar_tidur": 2,
+    "kamar_mandi": 1,
+    "carport": 1,
+    "sumber": "Product Knowledge The Oso 2023.pdf",
+    "halaman": 26,
+    "lantai": [
+      "Lantai 1"
+    ],
+    "file": "type-42-8x12.jpg",
+    "width": 895,
+    "height": 1262,
+    "bytes": 177457
+  }
+]
