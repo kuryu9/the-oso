@@ -1,0 +1,50 @@
+{
+  "nama": "Cluster The Fath",
+  "badge": "Siap Huni",
+  "tipe": "Tipe 45/72",
+  "ringkasan": "Smart & Green Living",
+  "urutan": 3,
+  "unggulan": false,
+  "luas_tanah": 72,
+  "luas_bangunan": 45,
+  "lebar_tanah": 6,
+  "panjang_tanah": 12,
+  "kamar_tidur": 2,
+  "kamar_mandi": 1,
+  "lantai": 1,
+  "plafon_m": 3.6,
+  "pondasi": "Strauss Pile 4m",
+  "harga_mulai_juta": 500,
+  "harga_kpr_juta": 525,
+  "status": "tersedia",
+  "deskripsi": "Hunian modern 1 lantai yang efisien dengan pencahayaan alami, taman belakang lega, dan konsep Smart & Green Living di jantung kawasan The OSO.",
+  "bonus": [
+    "Free Kanopi Carport",
+    "Free Tandon Air & Pompa",
+    "Sertifikat SHM Pecah Siap Akad",
+    "Bebas Biaya BPHTB & AJB (Promo)"
+  ],
+  "spesifikasi": [
+    { "label": "Luas Tanah", "nilai": "72 m² (6 × 12 m)" },
+    { "label": "Luas Bangunan", "nilai": "45 m² (1 Lantai)" },
+    { "label": "Kamar Tidur & Mandi", "nilai": "2 KT / 1 KM" },
+    { "label": "Pondasi & Struktur", "nilai": "Strauss Pile 4m • Batu Bata Merah" },
+    { "label": "Listrik & Air", "nilai": "1.300 Watt • PDAM" }
+  ],
+  "gambar_utama": "../../assets/img/produk/the-fath/the-fath.webp",
+  "gambar_interior": "../../assets/img/galeri/gallery (9).webp",
+  "denah": "../../assets/img/denah/webp/the-oso-45.webp",
+  "tur3d": false,
+  "galeri": [
+    {
+      "src": "../../assets/img/produk/the-fath/the-fath.webp",
+      "alt": "Fasad Cluster The Fath Tipe 45/72",
+      "kategori": "lingkungan"
+    },
+    {
+      "src": "../../assets/img/produk/the-fath/the-fath-main.webp",
+      "alt": "Tampak depan Cluster The Fath",
+      "kategori": "lingkungan"
+    }
+  ]
+}

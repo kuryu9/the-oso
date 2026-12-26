@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { ArrowRight, Calculator } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ClusterCard from '../components/ClusterCard.astro';
+import ClusterCatalog from '../components/ClusterCatalog.astro';
+import KprCalculator from '../components/KprCalculator.astro';
+import BentoGallery from '../components/BentoGallery.astro';
+import LocationMap from '../components/LocationMap.astro';
+import { SITE } from '../data/site';
+import heroFacade from '../assets/img/produk/the-fath/the-fath-header.webp';
+
+const allClusters = (await getCollection('cluster')).sort(
+  (a, b) => a.data.urutan - b.data.urutan
+);
+const featuredClusters = allClusters.filter((c) => c.data.unggulan);
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/img/logo.png`,
+  image: `${SITE.url}/og-default.webp`,
+  description:
+    'The OSO Group adalah perumahan modern Smart & Green Living di Waru, Sidoarjo dengan akses 5 menit ke Pintu Tol dan 10-15 menit ke Bandara Juanda.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jl. Gajah Putih No.86, Kp. Baru, Tambakoso',
+    addressLocality: 'Waru',
+    addressRegion: 'Sidoarjo',
+    postalCode: '61256',
+    addressCountry: 'ID',
+  },
+  telephone: `+${SITE.waNumber}`,
+  email: SITE.email,
+  openingHours: 'Mo-Su 08:00-17:00',
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.coordinates.lat,
+    longitude: SITE.coordinates.lng,
+  },
+  hasMap: SITE.mapsUrl,
+  sameAs: [SITE.instagramUrl],
+};
+---
+
+<BaseLayout
+  title="The OSO Group — Hunian Modern Tropis di Waru, Sidoarjo"
+  description="Hunian modern tropis di Waru, Sidoarjo dengan akses 5 menit ke Pintu Tol & 10-15 menit ke Bandara Juanda. Legalitas SHM pecah, mulai Rp 500 Jt-an."
+  transparentHero={true}
+  jsonLd={homeJsonLd}
+>
+  <!-- 1. HERO -->
+  <section id="hero" class="relative min-h-[580px] lg:min-h-[660px] flex items-center text-white overflow-hidden">
+    <Image
+      src={heroFacade}
+      alt="Fasad Hunian Modern Tropis The OSO Group di Waru Sidoarjo"
+      widths={[768, 1440]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-studio/90 via-studio/70 to-studio/35"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-[1280px] w-full px-4 sm:px-6 lg:px-8 pt-28 pb-24 sm:pb-28">
+      <div class="max-w-2xl">
+        <Badge variant="forest" class="border border-white/15 bg-forest/90 text-white">
+          Hunian Smart &amp; Green Living &bull; Waru, Sidoarjo
+        </Badge>
+
+        <h1 class="font-display font-bold text-[32px] sm:text-[44px] lg:text-[48px] leading-[1.16] tracking-[-0.5px] text-white mt-4">
+          Hunian Modern Tropis, 5 Menit dari Pintu Tol.
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/85 mt-4 leading-relaxed max-w-xl">
+          Pilihan tepat di selatan Surabaya dengan akses cepat ke Bandara Juanda. Legalitas SHM pecah dan struktur kokoh Strauss Pile. Mulai{' '}
+          <strong class="text-primary font-semibold tabular-nums">Rp 500 Jt-an</strong>.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+          <Button href="#cluster" variant="primary" size="lg" class="w-full sm:w-auto">
+            <span>Lihat Cluster Tersedia</span>
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </Button>
+          <Button
+            href="#simulasi-kpr"
+            variant="outline-dark"
+            size="lg"
+            class="w-full sm:w-auto"
+          >
+            <Calculator class="w-4 h-4" aria-hidden="true" />
+            <span>Simulasi KPR</span>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Trust Strip -->
+  <TrustStrip />
+
+  <!-- 2. CLUSTER UNGGULAN -->
+  <section id="cluster" class="py-16 lg:py-24 bg-background">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-primary-text">
+            Rekomendasi Utama
+          </span>
+          <h2 class="font-display font-bold text-[28px] lg:text-[36px] leading-tight text-on-surface mt-1.5">
+            Cluster Unggulan Siap Pilih
+          </h2>
+          <p class="text-on-surface-variant mt-2 max-w-xl">
+            Dua cluster favorit dengan tata ruang lega, plafon tinggi, dan bonus perlengkapan siap huni.
+          </p>
+        </div>
+        <a
+          href="#katalog"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-primary transition-colors shrink-0"
+        >
+          <span>Lihat semua cluster</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {featuredClusters.map((entry) => <ClusterCard entry={entry} variant="featured" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KATALOG SEMUA CLUSTER -->
+  <ClusterCatalog clusters={allClusters} />
+
+  <!-- 4. SIMULASI KPR TRANSPARAN -->
+  <KprCalculator clusters={allClusters} />
+
+  <!-- 5. GALERI & FASILITAS -->
+  <BentoGallery />
+
+  <!-- 6. LOKASI & AKSES STRATEGIS -->
+  <LocationMap />
+</BaseLayout>

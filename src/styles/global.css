@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #E8B931;
+  --color-primary-hover: #D4A21A;
+  --color-primary-text: #9A6B08;
+  --color-on-primary: #1B1407;
+  --color-forest: #1B3B2B;
+  --color-on-forest: #FFFFFF;
+  --color-background: #F9F8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-variant: #F1F1EF;
+  --color-on-surface: #1F2421;
+  --color-on-surface-variant: #5C635E;
+  --color-outline: #E6E2DC;
+  --color-outline-strong: #C7C6C5;
+  --color-studio: #141A16;
+  --color-studio-surface: #222B25;
+  --color-on-studio: #F9F8F6;
+  --color-available-bg: #E8F5E9;
+  --color-available-fg: #1B5E20;
+  --color-limited-bg: #FFF8E1;
+  --color-limited-fg: #7B581E;
+  --color-soldout-bg: #F1F1F1;
+  --color-soldout-fg: #5E5E5D;
+  --color-wa: #15803D;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+
+  --spacing-section: 64px;
+  --container-page: 1280px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms cubic-bezier(0.2, 0, 0, 1), transform 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Custom Range Slider (Gold Thumb) */
+input[type="range"].oso-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--color-outline);
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].oso-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid var(--color-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+input[type="range"].oso-slider::-webkit-slider-thumb:hover {
+  background: var(--color-primary-hover);
+  transform: scale(1.08);
+}
+input[type="range"].oso-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid var(--color-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* Hide scrollbar for horizontal chip strip on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

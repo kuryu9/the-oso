@@ -1,0 +1,57 @@
+{
+  "nama": "Cluster The Hib",
+  "badge": "Best Seller",
+  "tipe": "Tipe 6x12",
+  "ringkasan": "Plafon Tinggi 4 Meter",
+  "urutan": 1,
+  "unggulan": true,
+  "luas_tanah": 72,
+  "luas_bangunan": 65,
+  "lebar_tanah": 6,
+  "panjang_tanah": 12,
+  "kamar_tidur": 2,
+  "kamar_tidur_plus": 1,
+  "kamar_mandi": 2,
+  "lantai": 2,
+  "plafon_m": 4,
+  "pondasi": "Strauss Pile 4m",
+  "harga_mulai_juta": 500,
+  "harga_kpr_juta": 585,
+  "status": "terbaru",
+  "deskripsi": "Hunian dua lantai modern tropis dengan plafon setinggi 4 meter, pencahayaan alami maksimal, dan akses 5 menit ke Pintu Tol Waru.",
+  "bonus": [
+    "Free Kanopi Carport Minimalis",
+    "Free Tandon Air Tanam & Pompa",
+    "Smart Door Lock System",
+    "Sertifikat SHM Pecah Siap Akad"
+  ],
+  "spesifikasi": [
+    { "label": "Luas Tanah", "nilai": "72 m² (6 × 12 m)" },
+    { "label": "Luas Bangunan", "nilai": "65 m² (2 Lantai)" },
+    { "label": "Kamar Tidur & Mandi", "nilai": "2+1 KT / 2 KM" },
+    { "label": "Pondasi & Struktur", "nilai": "Strauss Pile 4m • Beton Bertulang" },
+    { "label": "Tinggi Plafon", "nilai": "4.0 Meter (Sirkulasi Optimal)" },
+    { "label": "Listrik & Air", "nilai": "1.300 Watt • PDAM & Tandon Tanam" }
+  ],
+  "gambar_utama": "../../assets/img/produk/the-hib/the-hib.webp",
+  "gambar_interior": "../../assets/img/galeri/gallery (2).webp",
+  "denah": "../../assets/img/produk/the-hib/denah-the-hib.webp",
+  "tur3d": false,
+  "galeri": [
+    {
+      "src": "../../assets/img/produk/the-hib/the-hib.webp",
+      "alt": "Fasad Cluster The Hib Tipe 6x12",
+      "kategori": "lingkungan"
+    },
+    {
+      "src": "../../assets/img/galeri/gallery (2).webp",
+      "alt": "Ruang keluarga plafon tinggi 4 meter Cluster The Hib",
+      "kategori": "interior"
+    },
+    {
+      "src": "../../assets/img/galeri/gallery (3).webp",
+      "alt": "Ruang makan dan dapur terbuka Cluster The Hib",
+      "kategori": "interior"
+    }
+  ]
+}

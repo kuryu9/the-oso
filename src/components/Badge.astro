@@ -1,0 +1,26 @@
+---
+export interface Props {
+  variant?: 'gold' | 'available' | 'limited' | 'soldout' | 'forest';
+  class?: string;
+}
+
+const { variant = 'gold', class: className = '' } = Astro.props;
+
+const variants: Record<NonNullable<Props['variant']>, string> = {
+  gold: 'bg-primary text-on-primary',
+  available: 'bg-available-bg text-available-fg border border-available-fg/15',
+  limited: 'bg-limited-bg text-limited-fg border border-limited-fg/15',
+  soldout: 'bg-soldout-bg text-soldout-fg border border-outline-strong/40',
+  forest: 'bg-forest text-on-forest',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide',
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+</span>

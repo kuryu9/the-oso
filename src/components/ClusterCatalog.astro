@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ClusterCard from './ClusterCard.astro';
+
+export interface Props {
+  clusters: CollectionEntry<'cluster'>[];
+}
+
+const { clusters } = Astro.props;
+const tabs = [
+  { id: 'tersedia', label: 'Tersedia' },
+  { id: 'terbaru', label: 'Terbaru' },
+  { id: 'soldout', label: 'Sold Out (Arsip)' },
+] as const;
+---
+
+<section id="katalog" class="py-16 lg:py-24 bg-surface-variant">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-primary-text">
+          Katalog Kawasan
+        </span>
+        <h2 class="font-display font-bold text-[28px] lg:text-[36px] leading-tight text-on-surface mt-1.5">
+          Semua Cluster The OSO Group
+        </h2>
+        <p class="text-on-surface-variant mt-2 max-w-xl">
+          Pilih hunian sesuai kebutuhan ruang dan tahap pengembangan, mulai dari unit siap huni hingga cluster terbaru.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div
+        role="group"
+        aria-label="Filter status cluster"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+      >
+        {
+          tabs.map((tab, i) => (
+            <button
+              type="button"
+              data-tab={tab.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class:list={[
+                'catalog-tab shrink-0 min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold transition-all duration-150 cursor-pointer border',
+                i === 0
+                  ? 'bg-forest text-on-forest border-forest shadow-xs'
+                  : 'bg-surface text-on-surface-variant border-outline hover:border-outline-strong hover:text-on-surface',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        clusters.map((entry) => (
+          <div
+            data-catalog-item
+            data-status={entry.data.status}
+            class:list={[entry.data.status !== 'tersedia' && 'hidden']}
+          >
+            <ClusterCard entry={entry} variant="catalog" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabButtons = document.querySelectorAll<HTMLButtonElement>('.catalog-tab');
+  const catalogItems = document.querySelectorAll<HTMLElement>('[data-catalog-item]');
+
+  function setCatalogTab(activeTab: string) {
+    tabButtons.forEach((btn) => {
+      const isActive = btn.dataset.tab === activeTab;
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      btn.classList.toggle('bg-forest', isActive);
+      btn.classList.toggle('text-on-forest', isActive);
+      btn.classList.toggle('border-forest', isActive);
+      btn.classList.toggle('shadow-xs', isActive);
+      btn.classList.toggle('bg-surface', !isActive);
+      btn.classList.toggle('text-on-surface-variant', !isActive);
+      btn.classList.toggle('border-outline', !isActive);
+    });
+
+    catalogItems.forEach((item) => {
+      const match = item.dataset.status === activeTab;
+      item.classList.toggle('hidden', !match);
+    });
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.tab) setCatalogTab(btn.dataset.tab);
+    });
+  });
+</script>

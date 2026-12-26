@@ -1,0 +1,107 @@
+---
+import { MapPin, Phone, Mail, Instagram } from 'lucide-astro';
+import { SITE, buildWaLink } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-studio text-on-studio border-t border-white/10">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+      <!-- Brand & Address -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="/img/logo.png"
+            alt="Logo The OSO Group"
+            width="40"
+            height="40"
+            class="h-9 w-auto object-contain"
+          />
+          <span class="font-display font-bold text-lg uppercase tracking-wider text-white">
+            {SITE.name}
+          </span>
+        </div>
+        <p class="text-sm text-white/75 leading-relaxed">
+          Hunian modern berkonsep Smart &amp; Green Living dengan legalitas SHM pecah dan akses strategis di Waru, Sidoarjo.
+        </p>
+        <div class="flex items-start gap-2.5 text-sm text-white/80">
+          <MapPin class="w-4 h-4 text-primary shrink-0 mt-1" aria-hidden="true" />
+          <p>
+            <strong class="text-white font-semibold block">Marketing Gallery:</strong>
+            {SITE.address}
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-display font-semibold text-base text-white mb-4">Navigasi Cepat</h3>
+        <ul class="space-y-2.5 text-sm text-white/75">
+          <li>
+            <a href="/#cluster" class="hover:text-primary transition-colors">Cluster Unggulan</a>
+          </li>
+          <li>
+            <a href="/#katalog" class="hover:text-primary transition-colors">Katalog Semua Cluster</a>
+          </li>
+          <li>
+            <a href="/#simulasi-kpr" class="hover:text-primary transition-colors">Simulasi KPR Transparan</a>
+          </li>
+          <li>
+            <a href="/#galeri" class="hover:text-primary transition-colors">Fasilitas &amp; Galeri</a>
+          </li>
+          <li>
+            <a href="/#lokasi" class="hover:text-primary transition-colors">Lokasi &amp; Akses Strategis</a>
+          </li>
+          <li>
+            <a href="/cluster/the-hib" class="hover:text-primary transition-colors">Cluster The Hib</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact & Social -->
+      <div>
+        <h3 class="font-display font-semibold text-base text-white mb-4">Kontak &amp; Media Sosial</h3>
+        <ul class="space-y-3 text-sm text-white/80">
+          <li>
+            <a
+              href={buildWaLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 hover:text-primary transition-colors"
+            >
+              <Phone class="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              <span class="tabular-nums">WhatsApp: {SITE.phoneDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="inline-flex items-center gap-2.5 hover:text-primary transition-colors"
+            >
+              <Mail class="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              <span>{SITE.email}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 hover:text-primary transition-colors"
+            >
+              <Instagram class="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              <span>Instagram: {SITE.instagram}</span>
+            </a>
+          </li>
+        </ul>
+        <p class="mt-4 text-xs text-white/60">{SITE.openingHours}</p>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+      <p>&copy; {year} {SITE.name}. Seluruh hak cipta dilindungi.</p>
+      <p>Waru, Sidoarjo — Jawa Timur</p>
+    </div>
+  </div>
+</footer>

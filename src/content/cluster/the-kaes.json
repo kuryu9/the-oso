@@ -1,0 +1,49 @@
+{
+  "nama": "Cluster The Kaes",
+  "badge": "3 Kamar Tidur",
+  "tipe": "Tipe 60/78",
+  "ringkasan": "Rumah Tumbuh 3 Kamar",
+  "urutan": 4,
+  "unggulan": false,
+  "luas_tanah": 78,
+  "luas_bangunan": 60,
+  "lebar_tanah": 6,
+  "panjang_tanah": 13,
+  "kamar_tidur": 3,
+  "kamar_mandi": 2,
+  "lantai": 1,
+  "plafon_m": 3.6,
+  "pondasi": "Strauss Pile 4m",
+  "harga_mulai_juta": 640,
+  "harga_kpr_juta": 645,
+  "status": "tersedia",
+  "deskripsi": "Pilihan ideal bagi keluarga bertumbuh dengan 3 kamar tidur dan 2 kamar mandi dalam tata ruang yang rapi serta halaman belakang fungsional.",
+  "bonus": [
+    "Free Tandon Air Tanam",
+    "Smart Gate System Cluster",
+    "Sertifikat SHM Pecah Siap Akad"
+  ],
+  "spesifikasi": [
+    { "label": "Luas Tanah", "nilai": "78 m² (6 × 13 m)" },
+    { "label": "Luas Bangunan", "nilai": "60 m² (1 Lantai)" },
+    { "label": "Kamar Tidur & Mandi", "nilai": "3 KT / 2 KM" },
+    { "label": "Pondasi & Struktur", "nilai": "Strauss Pile 4m • Beton Bertulang" },
+    { "label": "Listrik & Air", "nilai": "1.300 Watt • PDAM" }
+  ],
+  "gambar_utama": "../../assets/img/produk/the kaes/the kaes (2).webp",
+  "gambar_interior": "../../assets/img/galeri/gallery (2).webp",
+  "denah": "../../assets/img/denah/webp/the-kaes-54.webp",
+  "tur3d": false,
+  "galeri": [
+    {
+      "src": "../../assets/img/produk/the kaes/the kaes (2).webp",
+      "alt": "Fasad Cluster The Kaes",
+      "kategori": "lingkungan"
+    },
+    {
+      "src": "../../assets/img/galeri/the-oso-jalan-the-kaes.webp",
+      "alt": "Jalan lingkungan Cluster The Kaes",
+      "kategori": "lingkungan"
+    }
+  ]
+}

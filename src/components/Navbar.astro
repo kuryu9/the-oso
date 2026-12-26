@@ -1,0 +1,183 @@
+---
+import { Calendar, Menu, X } from 'lucide-astro';
+import { SITE, buildWaLink } from '../data/site';
+import Button from './Button.astro';
+
+export interface Props {
+  transparentHero?: boolean;
+}
+
+const { transparentHero = true } = Astro.props;
+const waSurvei = buildWaLink('Halo The OSO Group, saya ingin menjadwalkan survei lokasi.');
+---
+
+<header
+  id="site-navbar"
+  data-transparent={transparentHero ? 'true' : 'false'}
+  class:list={[
+    'fixed top-0 inset-x-0 z-50 transition-all duration-200',
+    transparentHero
+      ? 'bg-transparent text-white'
+      : 'bg-surface/95 backdrop-blur-md text-on-surface border-b border-outline',
+  ]}
+>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2.5 shrink-0 font-display font-bold tracking-tight">
+      <img
+        src="/img/logo.png"
+        alt="Logo The OSO Group"
+        width="40"
+        height="40"
+        class="h-9 w-auto object-contain"
+      />
+      <span class="text-base sm:text-lg uppercase tracking-wider">{SITE.name}</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav aria-label="Navigasi Utama" class="hidden min-[900px]:flex items-center gap-8 text-[15px] font-medium">
+      <a href="/#cluster" class="hover:text-primary transition-colors">Cluster</a>
+      <a href="/#simulasi-kpr" class="hover:text-primary transition-colors">Simulasi KPR</a>
+      <a href="/#galeri" class="hover:text-primary transition-colors">Fasilitas &amp; Galeri</a>
+      <a href="/#lokasi" class="hover:text-primary transition-colors">Lokasi</a>
+    </nav>
+
+    <!-- Desktop & Mobile Actions -->
+    <div class="flex items-center gap-2.5">
+      <Button
+        href={waSurvei}
+        target="_blank"
+        variant="primary"
+        size="sm"
+        class="whitespace-nowrap"
+      >
+        <Calendar class="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span class="hidden sm:inline">Jadwalkan Survei</span>
+        <span class="sm:hidden">Survei</span>
+      </Button>
+
+      <button
+        id="nav-drawer-open"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-controls="nav-drawer"
+        aria-expanded="false"
+        class="min-[900px]:hidden inline-flex items-center justify-center w-11 h-11 rounded-[10px] border border-current/20 hover:bg-black/10 transition-colors cursor-pointer"
+      >
+        <Menu class="w-5 h-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu Navigasi"
+  class="fixed inset-0 z-[60] hidden"
+>
+  <div id="nav-drawer-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+  <div class="relative ml-auto h-full w-full max-w-[320px] bg-surface text-on-surface shadow-2xl p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-outline">
+        <span class="font-display font-bold text-base uppercase tracking-wider text-forest">
+          {SITE.name}
+        </span>
+        <button
+          id="nav-drawer-close"
+          type="button"
+          aria-label="Tutup menu navigasi"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-[10px] hover:bg-surface-variant text-on-surface cursor-pointer"
+        >
+          <X class="w-5 h-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav aria-label="Menu Mobile" class="mt-6 flex flex-col gap-2 text-base font-medium">
+        <a href="/#cluster" class="drawer-link min-h-[44px] flex items-center px-3 rounded-[10px] hover:bg-surface-variant">
+          Cluster Unggulan
+        </a>
+        <a href="/#katalog" class="drawer-link min-h-[44px] flex items-center px-3 rounded-[10px] hover:bg-surface-variant">
+          Semua Cluster
+        </a>
+        <a href="/#simulasi-kpr" class="drawer-link min-h-[44px] flex items-center px-3 rounded-[10px] hover:bg-surface-variant">
+          Simulasi KPR
+        </a>
+        <a href="/#galeri" class="drawer-link min-h-[44px] flex items-center px-3 rounded-[10px] hover:bg-surface-variant">
+          Fasilitas &amp; Galeri
+        </a>
+        <a href="/#lokasi" class="drawer-link min-h-[44px] flex items-center px-3 rounded-[10px] hover:bg-surface-variant">
+          Lokasi &amp; Akses
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-outline space-y-3">
+      <Button href={waSurvei} target="_blank" variant="primary" size="lg" class="w-full">
+        <Calendar class="w-4 h-4" aria-hidden="true" />
+        <span>Jadwalkan Survei</span>
+      </Button>
+      <p class="text-xs text-on-surface-variant text-center">{SITE.openingHours}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById('site-navbar');
+  const openBtn = document.getElementById('nav-drawer-open');
+  const closeBtn = document.getElementById('nav-drawer-close');
+  const drawer = document.getElementById('nav-drawer');
+  const backdrop = document.getElementById('nav-drawer-backdrop');
+
+  function updateNavbarScroll() {
+    if (!navbar) return;
+    const isTransparentHero = navbar.dataset.transparent === 'true';
+    if (!isTransparentHero) return;
+
+    const scrolled = window.scrollY > 24;
+    navbar.classList.toggle('bg-surface/95', scrolled);
+    navbar.classList.toggle('backdrop-blur-md', scrolled);
+    navbar.classList.toggle('text-on-surface', scrolled);
+    navbar.classList.toggle('border-b', scrolled);
+    navbar.classList.toggle('border-outline', scrolled);
+    navbar.classList.toggle('shadow-xs', scrolled);
+    navbar.classList.toggle('bg-transparent', !scrolled);
+    navbar.classList.toggle('text-white', !scrolled);
+  }
+
+  function openDrawer() {
+    if (!drawer || !openBtn) return;
+    drawer.classList.remove('hidden');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer || !openBtn) return;
+    drawer.classList.add('hidden');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    openBtn.focus();
+  }
+
+  if (navbar?.dataset.transparent === 'true') {
+    updateNavbarScroll();
+    window.addEventListener('scroll', updateNavbarScroll, { passive: true });
+  }
+
+  openBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer-link').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+      closeDrawer();
+    }
+  });
+</script>

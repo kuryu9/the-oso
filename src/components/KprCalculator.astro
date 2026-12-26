@@ -1,0 +1,335 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { SITE, formatRupiah } from '../data/site';
+import Button from './Button.astro';
+
+export interface Props {
+  clusters: CollectionEntry<'cluster'>[];
+}
+
+const { clusters } = Astro.props;
+const availableClusters = clusters.filter((c) => c.data.status !== 'soldout');
+const defaultCluster =
+  availableClusters.find((c) => c.id === 'the-hib') ?? availableClusters[0];
+const defaultPriceJuta = defaultCluster?.data.harga_kpr_juta ?? 585;
+
+const tenors = [5, 10, 15, 20, 25];
+---
+
+<section id="simulasi-kpr" class="py-16 lg:py-24 bg-background">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10">
+      <span class="text-xs font-semibold uppercase tracking-widest text-primary-text">
+        Kalkulator KPR
+      </span>
+      <h2 class="font-display font-bold text-[28px] lg:text-[36px] leading-tight text-on-surface mt-1.5">
+        Simulasi KPR Transparan
+      </h2>
+      <p class="text-on-surface-variant mt-2">
+        Hitung estimasi uang muka dan cicilan bulanan secara instan sesuai tipe unit pilihan Anda.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <!-- Left: Inputs (7 cols) -->
+      <div class="lg:col-span-7 bg-surface rounded-[16px] border border-outline p-5 sm:p-8 space-y-6">
+        <!-- Unit Select -->
+        <div>
+          <label for="kpr-unit" class="block text-sm font-semibold text-on-surface mb-2">
+            Pilih Tipe Unit
+          </label>
+          <select
+            id="kpr-unit"
+            class="w-full min-h-[48px] rounded-[10px] border border-outline bg-surface px-4 text-[15px] font-medium text-on-surface focus:border-primary"
+          >
+            {
+              availableClusters.map((c) => (
+                <option
+                  value={c.id}
+                  data-price-juta={c.data.harga_kpr_juta}
+                  data-nama={`${c.data.nama} (${c.data.tipe})`}
+                  selected={c.id === defaultCluster?.id}
+                >
+                  {c.data.nama} — {c.data.tipe} ({formatRupiah(c.data.harga_kpr_juta * 1_000_000)})
+                </option>
+              ))
+            }
+          </select>
+        </div>
+
+        <!-- Harga Properti Slider -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="kpr-harga" class="text-sm font-semibold text-on-surface">
+              Harga Properti
+            </label>
+            <span id="kpr-harga-display" class="font-display font-bold text-base text-forest tabular-nums">
+              {formatRupiah(defaultPriceJuta * 1_000_000)}
+            </span>
+          </div>
+          <input
+            id="kpr-harga"
+            type="range"
+            min="500"
+            max="1000"
+            step="5"
+            value={defaultPriceJuta}
+            aria-valuetext={formatRupiah(defaultPriceJuta * 1_000_000)}
+            class="oso-slider"
+          />
+          <div class="flex justify-between text-xs text-on-surface-variant mt-1.5 tabular-nums">
+            <span>Rp 500 Jt</span>
+            <span>Rp 750 Jt</span>
+            <span>Rp 1.000 Jt</span>
+          </div>
+        </div>
+
+        <!-- DP Slider -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="kpr-dp" class="text-sm font-semibold text-on-surface">
+              Uang Muka (DP)
+            </label>
+            <span id="kpr-dp-display" class="font-display font-bold text-base text-forest tabular-nums">
+              10% ({formatRupiah(defaultPriceJuta * 1_000_000 * 0.1)})
+            </span>
+          </div>
+          <input
+            id="kpr-dp"
+            type="range"
+            min="10"
+            max="50"
+            step="1"
+            value="10"
+            aria-valuetext={`10 persen, ${formatRupiah(defaultPriceJuta * 1_000_000 * 0.1)}`}
+            class="oso-slider"
+          />
+          <div class="flex justify-between text-xs text-on-surface-variant mt-1.5 tabular-nums">
+            <span>10%</span>
+            <span>30%</span>
+            <span>50%</span>
+          </div>
+        </div>
+
+        <!-- Tenor Segmented -->
+        <div>
+          <span id="kpr-tenor-label" class="block text-sm font-semibold text-on-surface mb-2">
+            Tenor Pinjaman (Tahun)
+          </span>
+          <div
+            role="group"
+            aria-labelledby="kpr-tenor-label"
+            class="grid grid-cols-5 gap-2"
+          >
+            {
+              tenors.map((t) => (
+                <button
+                  type="button"
+                  data-tenor={t}
+                  aria-pressed={t === 15 ? 'true' : 'false'}
+                  class:list={[
+                    'kpr-tenor-btn min-h-[44px] rounded-[10px] border text-sm font-semibold tabular-nums transition-all cursor-pointer',
+                    t === 15
+                      ? 'bg-primary text-on-primary border-primary shadow-xs'
+                      : 'bg-surface text-on-surface-variant border-outline hover:border-outline-strong',
+                  ]}
+                >
+                  {t} Thn
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Bunga -->
+        <div>
+          <label for="kpr-bunga" class="block text-sm font-semibold text-on-surface mb-2">
+            Asumsi Suku Bunga Promo (% / tahun)
+          </label>
+          <input
+            id="kpr-bunga"
+            type="number"
+            min="1"
+            max="20"
+            step="0.1"
+            value="6.5"
+            class="w-full sm:w-44 min-h-[48px] rounded-[10px] border border-outline bg-surface px-4 text-[15px] font-semibold text-on-surface tabular-nums focus:border-primary"
+          />
+        </div>
+      </div>
+
+      <!-- Right: Result Card Sticky (5 cols) -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24 bg-forest text-on-forest rounded-[16px] p-6 sm:p-8 shadow-lg">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+          Estimasi Cicilan / Bulan
+        </p>
+        <p
+          id="kpr-cicilan-output"
+          class="font-display font-bold text-3xl sm:text-[42px] leading-tight text-white mt-2 tabular-nums"
+        >
+          Rp 4.586.379
+        </p>
+
+        <div class="mt-6 pt-6 border-t border-white/15 space-y-3 text-sm">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-white/75">Total Uang Muka (DP)</span>
+            <span id="kpr-total-dp" class="font-semibold text-white tabular-nums">
+              Rp 58.500.000
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-white/75">Plafon Kredit Bank</span>
+            <span id="kpr-plafon" class="font-semibold text-white tabular-nums">
+              Rp 526.500.000
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <Button
+            id="kpr-wa-btn"
+            href={`https://wa.me/${SITE.waNumber}?text=${encodeURIComponent('Halo The OSO Group, saya ingin konsultasi simulasi KPR.')}`}
+            target="_blank"
+            variant="primary"
+            size="lg"
+            class="w-full whitespace-nowrap"
+          >
+            <WhatsAppIcon class="w-5 h-5 shrink-0" />
+            <span>Kirim Simulasi ke WhatsApp</span>
+          </Button>
+        </div>
+
+        <p class="mt-4 text-xs text-white/65 leading-relaxed">
+          *Perhitungan estimasi suku bunga efektif bank rekanan (anuitas). Hubungi tim marketing untuk simulasi KPR syariah &amp; promo DP terbaru.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ waNumber: SITE.waNumber }}>
+  const unitSelect = document.getElementById('kpr-unit');
+  const hargaSlider = document.getElementById('kpr-harga');
+  const dpSlider = document.getElementById('kpr-dp');
+  const bungaInput = document.getElementById('kpr-bunga');
+  const tenorBtns = document.querySelectorAll('.kpr-tenor-btn');
+
+  const hargaDisplay = document.getElementById('kpr-harga-display');
+  const dpDisplay = document.getElementById('kpr-dp-display');
+  const cicilanOutput = document.getElementById('kpr-cicilan-output');
+  const totalDpEl = document.getElementById('kpr-total-dp');
+  const plafonEl = document.getElementById('kpr-plafon');
+  const waBtn = document.getElementById('kpr-wa-btn');
+
+  let selectedTenor = 15;
+
+  function fmtIDR(val) {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0,
+    }).format(Math.round(val));
+  }
+
+  function calculateKPR() {
+    if (!hargaSlider || !dpSlider || !bungaInput || !unitSelect) return;
+
+    const harga = Number(hargaSlider.value) * 1_000_000;
+    const dpPct = Number(dpSlider.value);
+    const bunga = Math.max(0.1, Number(bungaInput.value) || 6.5);
+
+    const dpAmount = harga * (dpPct / 100);
+    const pokok = harga - dpAmount;
+    const n = selectedTenor * 12;
+    const r = bunga / 100 / 12;
+
+    const cicilan =
+      r > 0 ? (pokok * r) / (1 - Math.pow(1 + r, -n)) : pokok / n;
+
+    if (hargaDisplay) hargaDisplay.textContent = fmtIDR(harga);
+    if (dpDisplay) dpDisplay.textContent = `${dpPct}% (${fmtIDR(dpAmount)})`;
+    if (cicilanOutput) cicilanOutput.textContent = fmtIDR(cicilan);
+    if (totalDpEl) totalDpEl.textContent = fmtIDR(dpAmount);
+    if (plafonEl) plafonEl.textContent = fmtIDR(pokok);
+
+    hargaSlider.setAttribute('aria-valuetext', fmtIDR(harga));
+    dpSlider.setAttribute('aria-valuetext', `${dpPct} persen, ${fmtIDR(dpAmount)}`);
+
+    const selectedOpt = unitSelect.options[unitSelect.selectedIndex];
+    const unitName = selectedOpt?.dataset.nama || 'Unit The OSO';
+    const waText =
+      `Halo The OSO Group, saya tertarik simulasi KPR:\n` +
+      `• Unit: ${unitName}\n` +
+      `• Harga: ${fmtIDR(harga)}\n` +
+      `• DP (${dpPct}%): ${fmtIDR(dpAmount)}\n` +
+      `• Tenor: ${selectedTenor} Tahun (Bunga ${bunga}%)\n` +
+      `• Estimasi Cicilan: ${fmtIDR(cicilan)}/bulan\n\n` +
+      `Mohon info ketersediaan unit dan promo DP-nya.`;
+
+    if (waBtn) {
+      waBtn.setAttribute(
+        'href',
+        `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`
+      );
+    }
+  }
+
+  function selectUnit(slug) {
+    if (!unitSelect || !hargaSlider) return;
+    const option = Array.from(unitSelect.options).find((o) => o.value === slug);
+    if (option) {
+      unitSelect.value = slug;
+      const priceJuta = Number(option.dataset.priceJuta || 585);
+      hargaSlider.value = String(Math.min(1000, Math.max(500, priceJuta)));
+      calculateKPR();
+    }
+  }
+
+  unitSelect?.addEventListener('change', () => {
+    const opt = unitSelect.options[unitSelect.selectedIndex];
+    const priceJuta = Number(opt?.dataset.priceJuta || 585);
+    if (hargaSlider) hargaSlider.value = String(Math.min(1000, Math.max(500, priceJuta)));
+    calculateKPR();
+  });
+
+  hargaSlider?.addEventListener('input', calculateKPR);
+  dpSlider?.addEventListener('input', calculateKPR);
+  bungaInput?.addEventListener('input', calculateKPR);
+
+  tenorBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedTenor = Number(btn.dataset.tenor || 15);
+      tenorBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.classList.toggle('bg-primary', active);
+        b.classList.toggle('text-on-primary', active);
+        b.classList.toggle('border-primary', active);
+        b.classList.toggle('shadow-xs', active);
+        b.classList.toggle('bg-surface', !active);
+        b.classList.toggle('text-on-surface-variant', !active);
+        b.classList.toggle('border-outline', !active);
+      });
+      calculateKPR();
+    });
+  });
+
+  // Listen from ClusterCard "Hitung KPR" button
+  document.querySelectorAll('.kpr-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.getAttribute('data-slug');
+      if (slug) selectUnit(slug);
+      document.getElementById('simulasi-kpr')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('kpr:select', (e) => {
+    if (e.detail) selectUnit(e.detail);
+  });
+
+  // Support query param ?unit=the-hib
+  const urlUnit = new URLSearchParams(window.location.search).get('unit');
+  if (urlUnit) selectUnit(urlUnit);
+  else calculateKPR();
+</script>

@@ -1,0 +1,60 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline' | 'outline-dark' | 'wa' | 'ghost' | 'forest';
+  size?: 'md' | 'lg' | 'sm';
+  target?: string;
+  rel?: string;
+  type?: 'button' | 'submit';
+  id?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  target,
+  rel,
+  type = 'button',
+  id,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 font-semibold rounded-[10px] transition-all duration-150 ease-out cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-primary';
+
+const variants: Record<NonNullable<Props['variant']>, string> = {
+  primary: 'bg-primary text-on-primary hover:bg-primary-hover shadow-sm',
+  outline:
+    'border border-outline bg-surface text-on-surface hover:border-outline-strong hover:bg-surface-variant',
+  'outline-dark':
+    'border border-white/35 bg-white/10 text-white hover:bg-white/20 hover:border-white/55 backdrop-blur-xs',
+  wa: 'bg-wa text-white hover:bg-[#166534] shadow-md hover:shadow-lg active:scale-[0.99]',
+  ghost: 'text-on-surface hover:text-primary bg-transparent',
+  forest: 'bg-forest text-on-forest hover:opacity-95 shadow-sm',
+};
+
+const sizes: Record<NonNullable<Props['size']>, string> = {
+  sm: 'min-h-[44px] px-4 py-2 text-[13px]',
+  md: 'min-h-[44px] px-5 py-2.5 text-[15px]',
+  lg: 'min-h-[48px] px-6 py-3 text-[15px]',
+};
+
+const classes = [base, variants[variant], sizes[size], className];
+const computedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
+---
+
+{
+  href ? (
+    <a href={href} target={target} rel={computedRel} id={id} class:list={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} id={id} class:list={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}
