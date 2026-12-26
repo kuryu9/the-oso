@@ -1,0 +1,53 @@
+---
+import { FileCheck2, Route, ShieldCheck, Sparkles } from 'lucide-astro';
+
+const items = [
+  {
+    icon: FileCheck2,
+    title: 'SHM Pecah',
+    caption: 'Legalitas siap balik nama',
+  },
+  {
+    icon: Route,
+    title: '5 Menit Pintu Tol',
+    caption: 'Akses tol Waru & Juanda',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Strauss Pile 4m',
+    caption: 'Struktur kokoh tahan lama',
+  },
+  {
+    icon: Sparkles,
+    title: 'Free Kanopi & Tandon',
+    caption: 'Siap huni tanpa biaya ekstra',
+  },
+];
+---
+
+<div class="relative z-20 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-16">
+  <div class="bg-surface rounded-[16px] border border-outline shadow-lg p-4 sm:p-6 lg:p-7">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {
+        items.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div class="flex items-start gap-3 sm:gap-3.5">
+              <div class="w-10 h-10 rounded-[10px] bg-primary/15 text-primary-text flex items-center justify-center shrink-0">
+                <Icon class="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p class="font-display font-semibold text-sm sm:text-[15px] text-on-surface leading-snug">
+                  {item.title}
+                </p>
+                <p class="text-xs sm:text-[13px] text-on-surface-variant mt-0.5 leading-snug">
+                  {item.caption}
+                </p>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</div>

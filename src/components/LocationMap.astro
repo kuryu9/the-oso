@@ -1,0 +1,84 @@
+---
+import { MapPin, ExternalLink, Clock } from 'lucide-astro';
+import { SITE } from '../data/site';
+import Button from './Button.astro';
+---
+
+<section id="lokasi" class="py-16 lg:py-24 bg-background">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left: Map Card -->
+      <div class="lg:col-span-6 bg-surface rounded-[16px] border border-outline overflow-hidden shadow-xs">
+        <div class="relative h-[320px] sm:h-[360px] bg-surface-variant">
+          <iframe
+            title="Peta Lokasi The OSO Group Waru Sidoarjo"
+            src={SITE.mapsEmbedUrl}
+            class="w-full h-full border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-outline">
+          <div class="flex items-start gap-3">
+            <MapPin class="w-5 h-5 text-primary-text shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p class="font-display font-semibold text-sm text-on-surface">
+                Pin Lokasi: {SITE.name}
+              </p>
+              <p class="text-xs sm:text-sm text-on-surface-variant mt-0.5">
+                {SITE.address}
+              </p>
+            </div>
+          </div>
+          <Button
+            href={SITE.mapsUrl}
+            target="_blank"
+            variant="outline"
+            size="sm"
+            class="shrink-0"
+          >
+            <span>Buka di Google Maps</span>
+            <ExternalLink class="w-4 h-4" aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+
+      <!-- Right: Strategic Access -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-primary-text">
+            Aksesibilitas Unggul
+          </span>
+          <h2 class="font-display font-bold text-[28px] lg:text-[36px] leading-tight text-on-surface mt-1.5">
+            Lokasi &amp; Akses Strategis
+          </h2>
+          <p class="text-on-surface-variant mt-2">
+            Berada di kawasan berkembang selatan Surabaya dengan konektivitas cepat ke jalan tol dan Bandara Juanda.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          {
+            SITE.distances.map((item) => (
+              <div class="bg-surface rounded-[16px] border border-outline p-4 sm:p-5 flex items-start gap-4">
+                <div class="inline-flex items-center gap-1.5 rounded-full bg-available-bg text-available-fg px-3 py-1 text-xs font-semibold shrink-0 tabular-nums">
+                  <Clock class="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{item.waktu}</span>
+                </div>
+                <div>
+                  <h3 class="font-display font-semibold text-base text-on-surface">
+                    {item.judul}
+                  </h3>
+                  <p class="text-sm text-on-surface-variant mt-0.5">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

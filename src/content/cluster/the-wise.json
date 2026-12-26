@@ -1,0 +1,36 @@
+{
+  "nama": "Cluster The Wise",
+  "badge": "SOLD OUT",
+  "tipe": "Tahap 1 • Tipe 36/72",
+  "ringkasan": "Terjual 100% dalam 6 bulan",
+  "urutan": 5,
+  "unggulan": false,
+  "luas_tanah": 72,
+  "luas_bangunan": 36,
+  "lebar_tanah": 6,
+  "panjang_tanah": 12,
+  "kamar_tidur": 2,
+  "kamar_mandi": 1,
+  "lantai": 1,
+  "pondasi": "Strauss Pile 4m",
+  "harga_mulai_juta": 595,
+  "harga_kpr_juta": 645,
+  "status": "soldout",
+  "soldout_unit": 42,
+  "soldout_catatan": "Tahap 1 • 42 Unit Terjual Habis dalam 6 bulan",
+  "deskripsi": "Tahap pertama The OSO Group yang telah dihuni dan terjual 100% dalam waktu 6 bulan sejak peluncuran.",
+  "bonus": [
+    "Sudah Serah Terima & Dihuni",
+    "Legalitas SHM Terbit"
+  ],
+  "spesifikasi": [
+    { "label": "Luas Tanah", "nilai": "72 m² (6 × 12 m)" },
+    { "label": "Luas Bangunan", "nilai": "36 m² (1 Lantai)" },
+    { "label": "Kamar Tidur & Mandi", "nilai": "2 KT / 1 KM" },
+    { "label": "Status Tahap", "nilai": "42 Unit Terjual Habis" }
+  ],
+  "gambar_utama": "../../assets/img/produk/the wise/the wise (1).webp",
+  "denah": "../../assets/img/denah/webp/the-wise-36.webp",
+  "tur3d": false,
+  "galeri": []
+}

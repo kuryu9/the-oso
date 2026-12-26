@@ -1,0 +1,36 @@
+{
+  "nama": "Cluster The Trust",
+  "badge": "SOLD OUT",
+  "tipe": "Tahap 2 • Tipe 50/91",
+  "ringkasan": "Serah terima selesai tepat waktu",
+  "urutan": 6,
+  "unggulan": false,
+  "luas_tanah": 91,
+  "luas_bangunan": 50,
+  "lebar_tanah": 7,
+  "panjang_tanah": 13,
+  "kamar_tidur": 2,
+  "kamar_mandi": 1,
+  "lantai": 1,
+  "pondasi": "Strauss Pile 4m",
+  "harga_mulai_juta": 815,
+  "harga_kpr_juta": 815,
+  "status": "soldout",
+  "soldout_unit": 36,
+  "soldout_catatan": "Tahap 2 • 36 Unit Serah Terima Tepat Waktu",
+  "deskripsi": "Tahap kedua dengan kavling lebar depan 7 meter yang telah selesai dibangun dan diserahterimakan tepat waktu kepada seluruh pemilik.",
+  "bonus": [
+    "Serah Terima Tepat Waktu",
+    "Legalitas SHM Terbit"
+  ],
+  "spesifikasi": [
+    { "label": "Luas Tanah", "nilai": "91 m² (7 × 13 m)" },
+    { "label": "Luas Bangunan", "nilai": "50 m² (1 Lantai)" },
+    { "label": "Kamar Tidur & Mandi", "nilai": "2 KT / 1 KM" },
+    { "label": "Status Tahap", "nilai": "36 Unit Terjual Habis" }
+  ],
+  "gambar_utama": "../../assets/img/produk/the trust/the trust (1).webp",
+  "denah": "../../assets/img/denah/webp/the-trust-50.webp",
+  "tur3d": false,
+  "galeri": []
+}

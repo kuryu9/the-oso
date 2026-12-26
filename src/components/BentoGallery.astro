@@ -1,0 +1,173 @@
+---
+import { Image } from 'astro:assets';
+import { X, ZoomIn } from 'lucide-astro';
+import { GALLERY_ITEMS, type GalleryCategory } from '../data/gallery';
+
+const filters: { id: GalleryCategory; label: string }[] = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'lingkungan', label: 'Lingkungan & Akses' },
+  { id: 'interior', label: 'Interior & Show Unit' },
+  { id: 'fasilitas', label: 'Fasilitas' },
+];
+---
+
+<section id="galeri" class="py-16 lg:py-24 bg-surface-variant">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-primary-text">
+          Lingkungan &amp; Fasilitas
+        </span>
+        <h2 class="font-display font-bold text-[28px] lg:text-[36px] leading-tight text-on-surface mt-1.5">
+          Galeri &amp; Fasilitas Kawasan
+        </h2>
+        <p class="text-on-surface-variant mt-2 max-w-xl">
+          Suasana kawasan hijau, akses jalan boulevard lebar, dan fasilitas keluarga di The OSO Group.
+        </p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div
+        role="group"
+        aria-label="Filter galeri"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+      >
+        {
+          filters.map((f, idx) => (
+            <button
+              type="button"
+              data-gallery-filter={f.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'gallery-filter-btn shrink-0 min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer border',
+                idx === 0
+                  ? 'bg-forest text-on-forest border-forest shadow-xs'
+                  : 'bg-surface text-on-surface-variant border-outline hover:border-outline-strong',
+              ]}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-2 lg:grid-cols-12 gap-4">
+      {
+        GALLERY_ITEMS.map((item, idx) => {
+          const isFeatured = item.featured || idx === 0;
+          return (
+            <button
+              type="button"
+              data-gallery-item
+              data-kategori={item.kategori}
+              data-full-src={item.src.src}
+              data-caption={item.caption}
+              data-alt={item.alt}
+              class:list={[
+                'gallery-card group relative overflow-hidden rounded-[16px] bg-studio text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-primary',
+                isFeatured
+                  ? 'col-span-2 lg:col-span-6 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:min-h-[420px]'
+                  : 'col-span-1 lg:col-span-3 aspect-[4/3]',
+              ]}
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                widths={[480, 900]}
+                sizes={isFeatured ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 1024px) 50vw, 25vw'}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <ZoomIn class="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div class="absolute bottom-0 inset-x-0 p-4">
+                <p class="font-display font-semibold text-sm sm:text-base text-white leading-snug">
+                  {item.caption}
+                </p>
+              </div>
+            </button>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Native <dialog> Lightbox -->
+<dialog
+  id="gallery-lightbox"
+  aria-label="Pratinjau foto galeri"
+  class="backdrop:bg-black/85 bg-transparent max-w-5xl w-[94vw] m-auto p-0 rounded-[16px] overflow-visible"
+>
+  <div class="relative bg-studio rounded-[16px] overflow-hidden border border-white/15 shadow-2xl">
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="Tutup pratinjau foto"
+      class="absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer transition-colors"
+    >
+      <X class="w-5 h-5" aria-hidden="true" />
+    </button>
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="w-full max-h-[78vh] object-contain bg-black"
+    />
+    <div class="p-4 sm:p-5 bg-studio text-on-studio">
+      <p id="lightbox-caption" class="font-display font-semibold text-base sm:text-lg"></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn');
+  const galleryItems = document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]');
+  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+  const dialogImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const dialogCaption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.galleryFilter || 'semua';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.classList.toggle('bg-forest', active);
+        b.classList.toggle('text-on-forest', active);
+        b.classList.toggle('border-forest', active);
+        b.classList.toggle('shadow-xs', active);
+        b.classList.toggle('bg-surface', !active);
+        b.classList.toggle('text-on-surface-variant', !active);
+        b.classList.toggle('border-outline', !active);
+      });
+
+      galleryItems.forEach((item) => {
+        const show = cat === 'semua' || item.dataset.kategori === cat;
+        item.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  galleryItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      if (!dialog || !dialogImg || !dialogCaption) return;
+      dialogImg.src = item.dataset.fullSrc || '';
+      dialogImg.alt = item.dataset.alt || '';
+      dialogCaption.textContent = item.dataset.caption || '';
+      dialog.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+
+  // Close when clicking backdrop
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>

@@ -1,0 +1,373 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import {
+  ArrowLeft,
+  Calendar,
+  CheckCircle2,
+  Calculator,
+  Box,
+  Maximize2,
+  BedDouble,
+  ShieldCheck,
+  Home,
+  Map as MapIcon,
+  ExternalLink,
+} from 'lucide-astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import Tour3D from '../../components/Tour3D.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { SITE, buildWaLink, formatRupiah } from '../../data/site';
+
+export async function getStaticPaths() {
+  const clusters = await getCollection('cluster');
+  return clusters.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+export interface Props {
+  entry: CollectionEntry<'cluster'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const isSoldOut = data.status === 'soldout';
+
+// Estimasi KPR standar: DP 10%, Tenor 15 Thn, Bunga 6.5%
+const hargaKpr = data.harga_kpr_juta * 1_000_000;
+const dp10 = hargaKpr * 0.1;
+const plafon = hargaKpr - dp10;
+const r = 6.5 / 100 / 12;
+const n = 15 * 12;
+const cicilan15Thn = (plafon * r) / (1 - Math.pow(1 + r, -n));
+
+const waText = `Halo The OSO Group, saya tertarik dengan ${data.nama} (${data.tipe}). Boleh info detail pricelist, ketersediaan unit, dan jadwal survei?`;
+const waSurvei = buildWaLink(`Halo The OSO Group, saya ingin jadwalkan survei untuk ${data.nama}.`);
+
+const ktLabel = data.kamar_tidur_plus
+  ? `${data.kamar_tidur}+${data.kamar_tidur_plus} KT`
+  : `${data.kamar_tidur} KT`;
+
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${data.nama} — ${data.tipe}`,
+  description: data.deskripsi,
+  brand: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+  offers: {
+    '@type': 'Offer',
+    price: hargaKpr,
+    priceCurrency: 'IDR',
+    availability: isSoldOut
+      ? 'https://schema.org/SoldOut'
+      : 'https://schema.org/InStock',
+    url: `${SITE.url}/cluster/${entry.id}`,
+  },
+};
+---
+
+<BaseLayout
+  title={`${data.nama} — ${data.tipe} — ${SITE.name}`}
+  description={data.deskripsi}
+  hideDefaultNav={true}
+  jsonLd={productJsonLd}
+>
+  <!-- Top Bar Detail Cluster -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-on-surface hover:text-primary transition-colors min-h-[44px]"
+      >
+        <ArrowLeft class="w-4 h-4" aria-hidden="true" />
+        <span class="hidden sm:inline">Kembali ke Beranda</span>
+        <span class="sm:hidden">Beranda</span>
+      </a>
+
+      <a href="/" class="flex items-center gap-2 font-display font-bold text-sm sm:text-base uppercase tracking-wider text-forest">
+        <img src="/img/logo.png" alt="Logo The OSO Group" width="32" height="32" class="h-8 w-auto" />
+        <span>{SITE.name}</span>
+      </a>
+
+      <Button href={waSurvei} target="_blank" variant="primary" size="sm">
+        <Calendar class="w-4 h-4" aria-hidden="true" />
+        <span class="hidden sm:inline">Jadwalkan Survei</span>
+        <span class="sm:hidden">Survei</span>
+      </Button>
+    </div>
+  </header>
+
+  <!-- 1. Hero Gallery 3 Panel -->
+  <section class="pt-6 sm:pt-8 pb-8 bg-background">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Main Photo (8 cols) -->
+        <div class="lg:col-span-8 relative aspect-[16/10] rounded-[16px] overflow-hidden bg-surface-variant border border-outline">
+          <Image
+            src={data.gambar_utama}
+            alt={`${data.nama} ${data.tipe}`}
+            widths={[640, 1200]}
+            sizes="(max-width: 1024px) 100vw, 66vw"
+            loading="eager"
+            fetchpriority="high"
+            class:list={['w-full h-full object-cover', isSoldOut && 'grayscale']}
+          />
+        </div>
+
+        <!-- Side Panels (4 cols) -->
+        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
+          {
+            data.gambar_interior ? (
+              <div class="relative aspect-[4/3] lg:aspect-[16/9] rounded-[16px] overflow-hidden bg-surface-variant border border-outline">
+                <Image
+                  src={data.gambar_interior}
+                  alt={`Interior ${data.nama}`}
+                  widths={[480, 720]}
+                  sizes="(max-width: 1024px) 50vw, 33vw"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
+              <div class="relative aspect-[4/3] lg:aspect-[16/9] rounded-[16px] overflow-hidden bg-surface-variant border border-outline flex items-center justify-center p-4 text-center text-sm text-on-surface-variant">
+                <span>Lingkungan Asri &amp; Siap Huni</span>
+              </div>
+            )
+          }
+
+          {
+            data.tur3d ? (
+              <a
+                href="#tur-3d"
+                class="group relative aspect-[4/3] lg:aspect-[16/9] rounded-[16px] overflow-hidden bg-studio text-white border border-white/15 flex flex-col items-center justify-center p-4 text-center hover:border-primary transition-colors"
+              >
+                <div class="w-11 h-11 rounded-xl bg-primary/20 text-primary flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+                  <Box class="w-5 h-5" aria-hidden="true" />
+                </div>
+                <span class="font-display font-semibold text-sm sm:text-base">
+                  Buka Tur 3D Interaktif
+                </span>
+                <span class="text-xs text-white/65 mt-0.5">Skala Nyata 6×12m</span>
+              </a>
+            ) : data.denah ? (
+              <div class="relative aspect-[4/3] lg:aspect-[16/9] rounded-[16px] overflow-hidden bg-surface border border-outline p-2 flex items-center justify-center">
+                <Image
+                  src={data.denah}
+                  alt={`Denah ${data.nama}`}
+                  widths={[480, 720]}
+                  class="w-full h-full object-contain"
+                />
+              </div>
+            ) : null
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Main Info + Sticky Price Panel -->
+  <section class="pb-16 lg:pb-24 bg-background">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Left (7 cols) -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              {data.badge && (
+                <Badge variant={isSoldOut ? 'soldout' : 'gold'}>
+                  {isSoldOut ? 'SOLD OUT' : data.badge}
+                </Badge>
+              )}
+              <Badge variant="available">SHM Pecah</Badge>
+            </div>
+
+            <h1 class="font-display font-bold text-[28px] sm:text-[36px] leading-tight text-on-surface">
+              {data.nama} &mdash; {data.tipe}
+            </h1>
+            <p class="text-base sm:text-lg text-on-surface-variant mt-3 leading-relaxed">
+              {data.deskripsi}
+            </p>
+          </div>
+
+          <!-- 4 Spec Cards -->
+          <div>
+            <h2 class="font-display font-bold text-xl text-on-surface mb-4">
+              Spesifikasi Bangunan
+            </h2>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+              <div class="bg-surface rounded-[16px] border border-outline p-4">
+                <div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+                  <Maximize2 class="w-4 h-4 text-primary-text" aria-hidden="true" />
+                  <span>Luas Tanah</span>
+                </div>
+                <p class="font-display font-bold text-base sm:text-lg text-on-surface mt-1 tabular-nums">
+                  {data.luas_tanah} m&sup2;{data.lebar_tanah && data.panjang_tanah ? ` (${data.lebar_tanah}×${data.panjang_tanah})` : ''}
+                </p>
+              </div>
+              <div class="bg-surface rounded-[16px] border border-outline p-4">
+                <div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+                  <Home class="w-4 h-4 text-primary-text" aria-hidden="true" />
+                  <span>Luas Bangunan</span>
+                </div>
+                <p class="font-display font-bold text-base sm:text-lg text-on-surface mt-1 tabular-nums">
+                  {data.luas_bangunan} m&sup2; ({data.lantai} Lt)
+                </p>
+              </div>
+              <div class="bg-surface rounded-[16px] border border-outline p-4">
+                <div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+                  <BedDouble class="w-4 h-4 text-primary-text" aria-hidden="true" />
+                  <span>Kamar</span>
+                </div>
+                <p class="font-display font-bold text-base sm:text-lg text-on-surface mt-1 tabular-nums">
+                  {ktLabel} / {data.kamar_mandi} KM
+                </p>
+              </div>
+              <div class="bg-surface rounded-[16px] border border-outline p-4">
+                <div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+                  <ShieldCheck class="w-4 h-4 text-primary-text" aria-hidden="true" />
+                  <span>Pondasi</span>
+                </div>
+                <p class="font-display font-bold text-base sm:text-lg text-on-surface mt-1">
+                  {data.pondasi}
+                </p>
+              </div>
+            </div>
+
+            {
+              data.spesifikasi.length > 0 && (
+                <dl class="mt-4 bg-surface rounded-[16px] border border-outline divide-y divide-outline">
+                  {data.spesifikasi.map((spec) => (
+                    <div class="px-4 py-3 flex items-center justify-between gap-4 text-sm">
+                      <dt class="text-on-surface-variant">{spec.label}</dt>
+                      <dd class="font-semibold text-on-surface text-right tabular-nums">{spec.nilai}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )
+            }
+          </div>
+
+          <!-- Bonus Pembelian -->
+          {
+            data.bonus.length > 0 && (
+              <div class="rounded-[16px] bg-available-bg border border-available-fg/15 p-5 sm:p-6">
+                <h2 class="font-display font-bold text-lg text-available-fg mb-3">
+                  {isSoldOut ? 'Status Serah Terima' : 'Bonus Pembelian Bulan Ini'}
+                </h2>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {data.bonus.map((item) => (
+                    <li class="flex items-start gap-2 text-sm text-available-fg font-medium">
+                      <CheckCircle2 class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+
+          <!-- Denah Preview (jika ada) -->
+          {
+            data.denah && (
+              <div>
+                <h2 class="font-display font-bold text-xl text-on-surface mb-4">
+                  Denah Tata Ruang
+                </h2>
+                <div class="bg-surface rounded-[16px] border border-outline p-4">
+                  <Image
+                    src={data.denah}
+                    alt={`Denah tata ruang ${data.nama}`}
+                    widths={[600, 1000]}
+                    class="w-full h-auto max-h-[540px] object-contain mx-auto rounded-[10px]"
+                  />
+                </div>
+              </div>
+            )
+          }
+        </div>
+
+        <!-- Right: Sticky Price Panel (5 cols) -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="bg-surface rounded-[16px] border border-outline shadow-md p-6 sm:p-8 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant">
+                {isSoldOut ? 'Status Unit' : 'Harga Mulai'}
+              </p>
+              <p class="font-display font-bold text-3xl sm:text-4xl text-forest mt-1 tabular-nums">
+                {isSoldOut ? 'SOLD OUT' : `Rp ${data.harga_mulai_juta} Jt-an`}
+              </p>
+              <p class="text-sm text-on-surface-variant mt-1 tabular-nums">
+                Harga KPR standar: <strong class="text-on-surface">{formatRupiah(hargaKpr)}</strong>
+              </p>
+            </div>
+
+            {!isSoldOut && (
+              <div class="pt-5 border-t border-outline space-y-3 text-sm">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-on-surface-variant">Estimasi DP (10%)</span>
+                  <span class="font-semibold text-on-surface tabular-nums">{formatRupiah(dp10)}</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-on-surface-variant">Estimasi Cicilan (15 Thn)</span>
+                  <span class="font-display font-bold text-base text-primary-text tabular-nums">
+                    {formatRupiah(cicilan15Thn)} / bln
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <div class="space-y-3 pt-2">
+              <Button
+                href={buildWaLink(waText)}
+                target="_blank"
+                variant="wa"
+                size="lg"
+                class="w-full"
+              >
+                <WhatsAppIcon class="w-5 h-5 shrink-0" />
+                <span>{isSoldOut ? 'Tanya Cluster Serupa via WA' : 'Kirim Simulasi ke WhatsApp'}</span>
+              </Button>
+
+              {!isSoldOut && (
+                <Button
+                  href={`/?unit=${entry.id}#simulasi-kpr`}
+                  variant="outline"
+                  size="lg"
+                  class="w-full"
+                >
+                  <Calculator class="w-4 h-4" aria-hidden="true" />
+                  <span>Ubah Parameter Simulasi KPR</span>
+                </Button>
+              )}
+
+              <Button
+                href={SITE.siteplanUrl}
+                target="_blank"
+                variant="outline"
+                size="lg"
+                class="w-full"
+              >
+                <MapIcon class="w-4 h-4" aria-hidden="true" />
+                <span>Lihat Siteplan Kawasan</span>
+                <ExternalLink class="w-3.5 h-3.5 opacity-65" aria-hidden="true" />
+              </Button>
+            </div>
+
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              *Estimasi cicilan menggunakan asumsi suku bunga promo efektif 6,5% per tahun. Konsultasikan skema pembayaran cash bertahap atau KPR bank rekanan bersama tim marketing.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tur 3D Studio (khusus cluster dengan tur3d: true) -->
+  {data.tur3d && <Tour3D previewImage={data.gambar_utama} clusterName={data.nama} />}
+</BaseLayout>

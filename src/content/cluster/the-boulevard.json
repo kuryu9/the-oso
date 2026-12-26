@@ -1,0 +1,51 @@
+{
+  "nama": "Cluster The Boulevard",
+  "badge": "Cluster Terbaru",
+  "tipe": "Tipe 7x14",
+  "ringkasan": "Row Jalan Utama 12m",
+  "urutan": 2,
+  "unggulan": true,
+  "luas_tanah": 98,
+  "luas_bangunan": 88,
+  "lebar_tanah": 7,
+  "panjang_tanah": 14,
+  "kamar_tidur": 3,
+  "kamar_mandi": 2,
+  "lantai": 2,
+  "plafon_m": 3.8,
+  "pondasi": "Strauss Pile 4m",
+  "harga_mulai_juta": 750,
+  "harga_kpr_juta": 785,
+  "status": "terbaru",
+  "deskripsi": "Hunian prestisius 2 lantai di jalur boulevard utama selebar 12 meter. Dirancang untuk keluarga besar yang mengutamakan ruang lega, privasi, dan nilai investasi tinggi.",
+  "bonus": [
+    "Free Pagar Depan Minimalis",
+    "Free Tandon Air Tanam & Pompa Otomatis",
+    "Balkon Lantai 2 Luas",
+    "Sertifikat SHM Pecah Siap Akad"
+  ],
+  "spesifikasi": [
+    { "label": "Luas Tanah", "nilai": "98 m² (7 × 14 m)" },
+    { "label": "Luas Bangunan", "nilai": "88 m² (2 Lantai)" },
+    { "label": "Kamar Tidur & Mandi", "nilai": "3 KT / 2 KM" },
+    { "label": "Pondasi & Struktur", "nilai": "Strauss Pile 10 Titik (4m)" },
+    { "label": "Row Jalan", "nilai": "Boulevard Utama 12 Meter" },
+    { "label": "Listrik & Air", "nilai": "2.200 Watt • PDAM Siap Pakai" }
+  ],
+  "gambar_utama": "../../assets/img/produk/the-boulevard/the-boulevard.webp",
+  "gambar_interior": "../../assets/img/galeri/gallery (4).webp",
+  "denah": "../../assets/img/produk/the-boulevard/denah-the-boulevard.webp",
+  "tur3d": false,
+  "galeri": [
+    {
+      "src": "../../assets/img/produk/the-boulevard/the-boulevard.webp",
+      "alt": "Fasad Cluster The Boulevard 2 Lantai",
+      "kategori": "lingkungan"
+    },
+    {
+      "src": "../../assets/img/galeri/gallery (4).webp",
+      "alt": "Interior modern Cluster The Boulevard",
+      "kategori": "interior"
+    }
+  ]
+}
